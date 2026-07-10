@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>プロジェクトEGG 配信タイトルカタログ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#10142b;
+    --panel:#1a2142;
+    --panel2:#141a36;
+    --line:#2c3564;
+    --ink:#e8ecff;
+    --ink-dim:#9aa3cf;
+    --cyan:#5fd3f3;
+    --free:#7fe07f;
+    --amber:#ffd166;
+    --focus:#ffd166;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+    font-size:14px;
+    line-height:1.6;
+  }
+  a{color:var(--cyan)}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,th:focus-visible,[contenteditable]:focus-visible{
+    outline:2px solid var(--focus);outline-offset:2px;
+  }
+
+  /* ===== MSX起動画面風ヘッダー ===== */
+  .boot{
+    background:#1a1ddf;
+    color:#ffffff;
+    font-family:"DotGothic16",monospace;
+    padding:28px clamp(16px,4vw,48px) 24px;
+    border-bottom:4px solid #000;
+    letter-spacing:.04em;
+  }
+  .boot .line{display:block;font-size:clamp(14px,2.4vw,18px)}
+  .boot h1{
+    font-size:clamp(22px,4.5vw,34px);
+    font-weight:400;
+    margin:0 0 .15em;
+    font-family:"DotGothic16",monospace;
+  }
+  .boot .cursor{
+    display:inline-block;width:.62em;height:1.05em;
+    background:#fff;vertical-align:-0.15em;margin-left:2px;
+    animation:blink 1.06s steps(1) infinite;
+  }
+  @media (prefers-reduced-motion: reduce){ .boot .cursor{animation:none} }
+  @keyframes blink{50%{opacity:0}}
+
+  main{max-width:1100px;margin:0 auto;padding:24px clamp(12px,3vw,32px) 64px}
+
+  .note{
+    background:var(--panel2);
+    border:1px solid var(--line);
+    border-left:4px solid var(--amber);
+    border-radius:6px;
+    padding:10px 14px;
+    color:var(--ink-dim);
+    font-size:12.5px;
+    margin-bottom:20px;
+  }
+  .note b{color:var(--ink)}
+
+  /* ===== フィルタバー ===== */
+  .controls{
+    position:sticky;top:0;z-index:5;
+    background:var(--bg);
+    padding:12px 0 14px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:6px;
+    display:flex;flex-wrap:wrap;gap:10px;align-items:end;
+  }
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{
+    font-family:"DotGothic16",monospace;
+    font-size:11px;color:var(--cyan);letter-spacing:.12em;
+  }
+  input[type="search"],select{
+    background:var(--panel);
+    color:var(--ink);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:8px 10px;
+    font-family:inherit;
+    font-size:13.5px;
+    min-width:130px;
+  }
+  input[type="search"]{min-width:0;width:100%}
+  .field.grow{flex:0 1 340px;min-width:200px}
+  .count{
+    margin-left:auto;
+    font-family:"DotGothic16",monospace;
+    color:var(--free);
+    font-size:13px;
+    white-space:nowrap;
+    align-self:center;
+    padding-top:14px;
+  }
+  button.reset,button.csv{
+    background:var(--panel);
+    color:var(--ink);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:8px 14px;
+    font-family:"DotGothic16",monospace;
+    font-size:12px;
+    letter-spacing:.08em;
+    cursor:pointer;
+  }
+  button.reset:hover,button.csv:hover{border-color:var(--cyan);color:var(--cyan)}
+  button#reset{border-color:#ff6b6b}
+  button#reset:hover{background:#ff6b6b;color:var(--bg)}
+  button.random{
+    background:var(--panel);
+    color:var(--amber);
+    border:1px solid var(--amber);
+    border-radius:4px;
+    padding:8px 14px;
+    font-family:"DotGothic16",monospace;
+    font-size:12px;
+    letter-spacing:.08em;
+    cursor:pointer;
+  }
+  button.random:hover{background:var(--amber);color:var(--bg)}
+
+  /* ===== テーブル ===== */
+  .tablewrap{overflow:visible}
+  table{width:100%;border-collapse:collapse;min-width:720px}
+  thead th{
+    font-family:"DotGothic16",monospace;
+    font-weight:400;
+    font-size:12px;
+    letter-spacing:.1em;
+    color:var(--cyan);
+    text-align:left;
+    padding:10px 10px;
+    border-bottom:2px solid var(--line);
+    cursor:pointer;
+    user-select:none;
+    white-space:nowrap;
+    position:sticky;
+    top:var(--controlsH, 64px);
+    background:var(--bg);
+    z-index:4;
+  }
+  thead th .dir{color:var(--amber)}
+  tbody td{
+    padding:9px 10px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  tbody tr:hover{background:var(--panel2)}
+  td.title a{
+    color:var(--ink);
+    text-decoration:none;
+    font-weight:500;
+  }
+  td.title a:hover{color:var(--cyan);text-decoration:underline}
+  td.title .ext{
+    font-family:"DotGothic16",monospace;
+    font-size:10px;color:var(--ink-dim);margin-left:6px;
+  }
+  .tag{
+    display:inline-block;
+    font-family:"DotGothic16",monospace;
+    font-size:11px;
+    padding:1px 8px 2px;
+    border-radius:3px;
+    border:1px solid var(--line);
+    color:var(--ink-dim);
+    white-space:nowrap;
+  }
+  .tag.hard{border-color:var(--cyan);color:var(--cyan)}
+  .tag.sw{border-color:#ff6b6b;color:#ff6b6b}
+  .alt{
+    display:inline-block;
+    font-family:"DotGothic16",monospace;
+    font-size:10px;
+    color:var(--free);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:0 5px 1px;
+    margin-left:6px;
+    white-space:nowrap;
+    vertical-align:1px;
+  }
+  .price.free{color:var(--free);font-family:"DotGothic16",monospace}
+  .price.paid{color:var(--ink)}
+  td.check{text-align:center;width:40px}
+  td.check input{width:16px;height:16px;accent-color:var(--amber);cursor:pointer}
+  td.check input.owned{accent-color:var(--free)}
+  tbody tr.checked{background:rgba(255,209,102,.08)}
+  tbody tr.checked:hover{background:rgba(255,209,102,.14)}
+  tbody tr.owned{background:rgba(127,224,127,.07)}
+  tbody tr.owned:hover{background:rgba(127,224,127,.13)}
+  tbody tr.checked.owned{background:linear-gradient(90deg,rgba(255,209,102,.09),rgba(127,224,127,.09))}
+  td.genre span[contenteditable]{
+    display:inline-block;min-width:5em;
+    border-bottom:1px dashed var(--line);
+    padding:0 2px;cursor:text;
+  }
+  td.genre span[contenteditable]:hover{border-bottom-color:var(--cyan)}
+  td.genre .unset{color:var(--ink-dim);font-style:italic}
+  .empty{
+    text-align:center;color:var(--ink-dim);
+    padding:40px 0;font-family:"DotGothic16",monospace;
+  }
+  footer{
+    max-width:1100px;margin:0 auto;padding:0 clamp(12px,3vw,32px) 40px;
+    color:var(--ink-dim);font-size:12px;
+  }
+  @media (max-width:640px){
+    .count{margin-left:0;width:100%;padding-top:2px}
+  }
+</style>
+</head>
+<body>
+
+<header class="boot" role="banner">
+  <h1>プロジェクトEGG 配信タイトルカタログ</h1>
+  <span class="line">PROJECT EGG CATALOG BASIC version 2.0</span>
+  <span class="line">LAST UPDATE: 2026.07.10 ／ <span id="bootCount">---</span> TITLES　Ok<span class="cursor" aria-hidden="true"></span></span>
+</header>
+
+<main>
+  <p class="note">
+    <b>データ最終更新日：2026年7月10日</b>　本リストは<b>プロジェクトEGG会員向け配信タイトル一覧（989タイトル）</b>と<b>Nintendo Switch「EGGコンソール」全タイトル</b>を収録しています。<b>Switch版あり／EGG版あり</b>のバッジは、同じ機種版が両サービスで配信されていることを示します。
+    <b>ジャンルは公式の分類</b>を採用しています（セルをクリックすると自分用に書き換えも可能）。価格は税込・セール等で変更される場合があります。
+    全タイトルから公式製品ページへ移動できます。
+    先頭の <b>✔＝気になる</b>、<b>済＝購入済み</b> のマークです。マークとジャンルの編集内容はブラウザに保存されます。
+  </p>
+
+  <div class="controls" role="search">
+    <div class="field grow">
+      <label for="q">SEARCH／検索</label>
+      <input type="search" id="q" placeholder="タイトル・メーカー名で検索…">
+    </div>
+    <div class="field">
+      <label for="fSvc">サービス</label>
+      <select id="fSvc">
+        <option value="">すべて</option>
+        <option value="egg">プロジェクトEGG</option>
+        <option value="con">EGGコンソール</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="fMaker">メーカー</label>
+      <select id="fMaker"></select>
+    </div>
+    <div class="field">
+      <label for="fHard">機種</label>
+      <select id="fHard"></select>
+    </div>
+    <div class="field">
+      <label for="fGenre">ジャンル</label>
+      <select id="fGenre"></select>
+    </div>
+    <div class="field">
+      <label for="fYear">発売年</label>
+      <select id="fYear"></select>
+    </div>
+    <div class="field">
+      <label for="fPrice">価格</label>
+      <select id="fPrice">
+        <option value="">すべて</option>
+        <option value="free">無料</option>
+        <option value="paid">有料</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="fMark">✓ 済</label>
+      <select id="fMark">
+        <option value="">すべて</option>
+        <option value="fav">✔ 気になる</option>
+        <option value="owned">購入済み</option>
+        <option value="none">マークなし</option>
+      </select>
+    </div>
+    <button class="reset" id="reset" type="button">検索・絞り込み解除</button>
+    <button class="random" id="random" type="button" title="表示中のタイトルからランダムに1本選んで製品ページを開きます">🎲 運命の1本</button>
+    <!-- CSV保存ボタン（復帰する場合はこの行のコメントを外す）
+    <button class="csv" id="csv" type="button">CSV保存</button>
+    -->
+    <div class="count" id="count" aria-live="polite"></div>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th data-key="checked" tabindex="0" title="気になる順に並べ替え">✔ <span class="dir"></span></th>
+          <th data-key="owned" tabindex="0" title="購入済み順に並べ替え">済 <span class="dir"></span></th>
+          <th data-key="title" tabindex="0">タイトル <span class="dir"></span></th>
+          <th data-key="hard" tabindex="0">機種 <span class="dir"></span></th>
+          <th data-key="genre" tabindex="0">ジャンル <span class="dir"></span></th>
+          <th data-key="year" tabindex="0">発売年 <span class="dir"></span></th>
+          <th data-key="maker" tabindex="0">メーカー <span class="dir"></span></th>
+          <th data-key="price" tabindex="0">価格 <span class="dir"></span></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>NOT FOUND ── 条件に一致するタイトルがありません</div>
+  </div>
+</main>
+
+<footer>
+  各タイトルのリンク先はプロジェクトEGG公式（amusement-center.com）の製品ページ、EGGコンソール版はマイニンテンドーストアの商品ページです。プロジェクトEGGのゲームのDLには月額サービス登録が必要です。
+  2026年7月10日時点のプロジェクトEGG全989本（23機種）とEGGコンソール全103本を収録しています。新タイトルの配信、価格やジャンル表記の変更は今後の更新で随時反映します。
+</footer>
+
+<script>
+// ============================================================
+// データ：プロジェクトEGG 配信タイトル（サンプル：MSX 97本）
+// hard: 機種 / year: 発売年(不明はnull) / price: 税込円(無料は0)
+// genre: 参考情報（公式一覧に掲載なし・非公式）／ "" は未分類
+// 他機種を追加する場合はこの配列に同形式で追記してください
+// ============================================================
+const GAMES = [
+{id:2061,title:"白伝説",hard:"PC-8801",year:1984,maker:"クリスタルソフト",price:0,genre:"アドベンチャー",s:0,x:0},
+{id:1979,title:"アークスロード",hard:"PC-8801",year:1985,maker:"ウィンキーソフト",price:0,genre:"RPG",s:0,x:0},
+{id:1940,title:"夢幻の心臓II",hard:"PC-8801",year:1985,maker:"クリスタルソフト",price:0,genre:"RPG",s:0,x:1},
+{id:1936,title:"ホテルウォーズ",hard:"PC-8801",year:1987,maker:"ボーステック",price:0,genre:"シミュレーション",s:0,x:0},
+{id:1850,title:"リザード",hard:"PC-8801",year:1984,maker:"クリスタルソフト",price:0,genre:"RPG",s:0,x:0},
+{id:1834,title:"ファンタジアン",hard:"PC-8801",year:1985,maker:"クリスタルソフト",price:0,genre:"RPG",s:0,x:0},
+{id:1830,title:"戦闘伝説エルフ",hard:"PC-8801",year:1985,maker:"コスモスコンピューター",price:0,genre:"シューティング",s:0,x:0},
+{id:1816,title:"夢幻の心臓",hard:"PC-8801",year:1984,maker:"クリスタルソフト",price:0,genre:"RPG",s:0,x:1},
+{id:1771,title:"ヴァルナ",hard:"PC-8801",year:1989,maker:"システムサコム",price:0,genre:"アクションRPG",s:0,x:0},
+{id:1684,title:"ザ・病院",hard:"PC-8801",year:1987,maker:"PSK",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:1625,title:"神戸恋愛物語",hard:"PC-8801",year:1989,maker:"クリエイティブ・ブレイン",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:1594,title:"アビスII 帝王の涙",hard:"PC-8801",year:1985,maker:"ハミングバードソフト",price:0,genre:"アドベンチャー",s:0,x:0},
+{id:1587,title:"トリトーン",hard:"PC-8801",year:1985,maker:"クリエイティブ・ブレイン",price:880,genre:"アクションRPG",s:0,x:1},
+{id:1556,title:"メルヘンヴェール",hard:"PC-8801",year:1985,maker:"システムサコム",price:0,genre:"アクションRPG",s:0,x:0},
+{id:1552,title:"カレイジアスペルセウス",hard:"PC-8801",year:1984,maker:"コスモスコンピューター",price:0,genre:"アクションRPG",s:0,x:1},
+{id:1523,title:"シルバーゴースト",hard:"PC-8801",year:1988,maker:"呉ソフトウェア工房",price:880,genre:"シミュレーション",s:0,x:0},
+{id:1504,title:"SeeNa",hard:"PC-8801",year:1986,maker:"システムソフト",price:770,genre:"アクション",s:0,x:0},
+{id:1502,title:"Red Stack",hard:"PC-8801",year:1985,maker:"コスモスコンピューター",price:0,genre:"シューティング",s:0,x:0},
+{id:1498,title:"地獄の練習問題",hard:"PC-8801",year:1984,maker:"ハミングバードソフト",price:0,genre:"アドベンチャー",s:0,x:0},
+{id:1494,title:"トップルジップ",hard:"PC-8801",year:1986,maker:"ボーステック",price:0,genre:"アクション",s:0,x:1},
+{id:1487,title:"キングフラッピー",hard:"PC-8801",year:1985,maker:"dB-SOFT",price:880,genre:"パズル",s:0,x:0},
+{id:1466,title:"セイレーン",hard:"PC-8801",year:1987,maker:"マイクロキャビン",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:1431,title:"カサブランカに愛を",hard:"PC-8801",year:1986,maker:"シンキングラビット",price:660,genre:"アドベンチャー",s:0,x:0},
+{id:1394,title:"太陽の神殿",hard:"PC-8801",year:1986,maker:"日本ファルコム",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:1393,title:"Manhattan Requiem",hard:"PC-8801",year:1987,maker:"リバーヒルソフト",price:770,genre:"アドベンチャー",s:0,x:1},
+{id:1391,title:"CRYSTAL PRISON",hard:"PC-8801",year:1986,maker:"ボーステック",price:0,genre:"アドベンチャー",s:0,x:0},
+{id:1388,title:"フラッピー",hard:"PC-8801",year:1983,maker:"dB-SOFT",price:880,genre:"パズル",s:0,x:0},
+{id:1381,title:"DUEL",hard:"PC-8801",year:1989,maker:"呉ソフトウェア工房",price:770,genre:"シミュレーション",s:0,x:0},
+{id:1367,title:"ABYSS",hard:"PC-8801",year:1984,maker:"ハミングバードソフト",price:0,genre:"アドベンチャー",s:0,x:0},
+{id:1349,title:"惑星メフィウス",hard:"PC-8801",year:1983,maker:"T&E SOFT",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:1341,title:"Xak",hard:"PC-8801",year:1989,maker:"マイクロキャビン",price:880,genre:"アクションRPG",s:0,x:0},
+{id:1340,title:"EGGY",hard:"PC-8801",year:1985,maker:"ボーステック",price:0,genre:"アクション",s:0,x:1},
+{id:1339,title:"はーりぃふぉっくす 雪の魔王編",hard:"PC-8801",year:1986,maker:"マイクロキャビン",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:1336,title:"Castle EXCELLENT",hard:"PC-8801",year:1985,maker:"エンターブレイン",price:770,genre:"パズル",s:0,x:0},
+{id:1332,title:"The Castle",hard:"PC-8801",year:1985,maker:"エンターブレイン",price:770,genre:"パズル",s:0,x:0},
+{id:1324,title:"はーりぃふぉっくす",hard:"PC-8801",year:1984,maker:"マイクロキャビン",price:880,genre:"アドベンチャー",s:0,x:1},
+{id:1314,title:"ハイドライド3",hard:"PC-8801",year:1987,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1312,title:"琥珀色の遺言",hard:"PC-8801",year:1988,maker:"リバーヒルソフト",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:1310,title:"反生命戦機アンドロギュヌス",hard:"PC-8801",year:1988,maker:"エディア（日本テレネット）",price:770,genre:"シューティング",s:0,x:0},
+{id:1300,title:"妖怪探偵ちまちま",hard:"PC-8801",year:1984,maker:"ボーステック",price:0,genre:"アクション",s:0,x:1},
+{id:1298,title:"ボコスカウォーズ",hard:"PC-8801",year:1984,maker:"エンターブレイン",price:880,genre:"アクションRPG",s:0,x:0},
+{id:1292,title:"ゼリアード",hard:"PC-8801",year:1987,maker:"ゲームアーツ",price:880,genre:"アクションRPG",s:0,x:0},
+{id:1282,title:"アルギースの翼",hard:"PC-8801",year:1988,maker:"工画堂スタジオ",price:880,genre:"RPG",s:0,x:0},
+{id:1281,title:"へらくれす",hard:"PC-8801",year:1986,maker:"工画堂スタジオ",price:880,genre:"パズル",s:0,x:0},
+{id:1278,title:"DRAGON 'N' SPIRIT",hard:"PC-8801",year:1987,maker:"Bugtaro",price:0,genre:"シューティング",s:0,x:0},
+{id:1249,title:"夢幻戦士ヴァリス",hard:"PC-8801",year:1986,maker:"エディア（日本テレネット）",price:770,genre:"アクション",s:0,x:0},
+{id:1239,title:"アステカ",hard:"PC-8801",year:1985,maker:"日本ファルコム",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:1223,title:"ワンダラーズフロムスーパースキーム",hard:"PC-8801",year:1989,maker:"オニオンソフトウェア",price:0,genre:"アクション",s:0,x:0},
+{id:1222,title:"ルーンワース 黒衣の貴公子",hard:"PC-8801",year:1990,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1218,title:"ロマンシア",hard:"PC-8801",year:1986,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:0},
+{id:1214,title:"FREE WAY",hard:"PC-8801",year:1984,maker:"ボーステック",price:0,genre:"レース",s:0,x:0},
+{id:1212,title:"かわいそう物語",hard:"PC-8801",year:1987,maker:"システムソフト",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:1204,title:"ドラゴンスレイヤー Level 2.0",hard:"PC-8801",year:1984,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:0},
+{id:1203,title:"ドラゴンスレイヤー Level 1.1",hard:"PC-8801",year:1984,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:0},
+{id:1188,title:"ラプラスの魔",hard:"PC-8801",year:1987,maker:"ハミングバードソフト",price:550,genre:"RPG",s:0,x:0},
+{id:1179,title:"RELICS",hard:"PC-8801",year:1986,maker:"ボーステック",price:0,genre:"アクション",s:0,x:0},
+{id:1173,title:"時空の花嫁",hard:"PC-8801",year:1988,maker:"工画堂スタジオ",price:880,genre:"RPG",s:0,x:0},
+{id:1169,title:"STORM",hard:"PC-8801",year:1988,maker:"マイクロネット",price:880,genre:"シミュレーション",s:0,x:0},
+{id:1166,title:"CRUISE CHASER BLASSTY",hard:"PC-8801",year:1986,maker:"スクウェア・エニックス（旧スクウェア）",price:880,genre:"RPG",s:0,x:0},
+{id:1155,title:"GENESIS",hard:"PC-8801",year:1987,maker:"スクウェア・エニックス（旧スクウェア）",price:880,genre:"RPG",s:0,x:0},
+{id:1147,title:"WILL −THE DEATH TRAP II−",hard:"PC-8801",year:1985,maker:"スクウェア・エニックス（旧スクウェア）",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:1142,title:"THE DEATH TRAP",hard:"PC-8801",year:1984,maker:"スクウェア・エニックス（旧スクウェア）",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:1137,title:"鍵穴殺人事件",hard:"PC-8801",year:1983,maker:"シンキングラビット",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:1136,title:"ALPHA",hard:"PC-8801",year:1986,maker:"スクウェア・エニックス（旧スクウェア）",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:1130,title:"ヘリコイド",hard:"PC-8801",year:1985,maker:"マイクロネット",price:880,genre:"アクション",s:0,x:0},
+{id:1127,title:"サバッシュ",hard:"PC-8801",year:1988,maker:"ポプコムソフト",price:440,genre:"RPG",s:0,x:0},
+{id:1120,title:"A列車で行こう",hard:"PC-8801",year:1985,maker:"アートディンク",price:880,genre:"シミュレーション",s:0,x:1},
+{id:1107,title:"ハイドライドII",hard:"PC-8801",year:1985,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:1},
+{id:1104,title:"ハイドライド",hard:"PC-8801",year:1984,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:1},
+{id:1100,title:"ASHE",hard:"PC-8801",year:1988,maker:"クエイザーソフト",price:0,genre:"アクションRPG",s:0,x:0},
+{id:1096,title:"LEGEND",hard:"PC-8801",year:1987,maker:"クエイザーソフト",price:0,genre:"アクション",s:0,x:0},
+{id:1093,title:"シルフィード",hard:"PC-8801",year:1987,maker:"ゲームアーツ",price:880,genre:"シューティング",s:0,x:0},
+{id:1091,title:"VEIGUES",hard:"PC-8801",year:1988,maker:"ゲームアーツ",price:880,genre:"アクション",s:0,x:0},
+{id:1069,title:"ザナドゥ シナリオII",hard:"PC-8801",year:1985,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:0},
+{id:1068,title:"ザナドゥ",hard:"PC-8801",year:1985,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:0},
+{id:1067,title:"冒険浪漫",hard:"PC-8801",year:1986,maker:"システムソフト",price:880,genre:"アクションRPG",s:0,x:0},
+{id:1038,title:"PEEPING SCANDAL",hard:"PC-8801",year:1984,maker:"ボーステック",price:0,genre:"パズル",s:0,x:0},
+{id:991,title:"スペースダイアモンド",hard:"PC-8801",year:1984,maker:"ボーステック",price:0,genre:"アクション",s:0,x:0},
+{id:979,title:"ホットドッグ",hard:"PC-8801",year:1985,maker:"ボーステック",price:0,genre:"スポーツ",s:0,x:0},
+{id:875,title:"妖獣機甲兵ワードラゴン",hard:"PC-8801",year:1989,maker:"アルシスソフトウェア",price:770,genre:"アクション",s:0,x:0},
+{id:817,title:"リグラス −魂の回帰−",hard:"PC-8801",year:1986,maker:"ランダムハウス",price:880,genre:"RPG",s:0,x:1},
+{id:812,title:"Xak -ガゼルの塔-",hard:"PC-8801",year:1991,maker:"マイクロキャビン",price:880,genre:"RPG",s:0,x:0},
+{id:787,title:"DCコネクション",hard:"PC-8801",year:1989,maker:"リバーヒルソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:767,title:"KISS OF MURDER -殺意の接吻-",hard:"PC-8801",year:1987,maker:"リバーヒルソフト",price:770,genre:"アドベンチャー",s:0,x:1},
+{id:762,title:"殺人倶楽部",hard:"PC-8801",year:1986,maker:"リバーヒルソフト",price:770,genre:"アドベンチャー",s:0,x:1},
+{id:749,title:"覇邪の封印",hard:"PC-8801",year:1986,maker:"工画堂スタジオ",price:880,genre:"RPG",s:0,x:1},
+{id:696,title:"スタークルーザー",hard:"PC-8801",year:1988,maker:"アルシスソフトウェア",price:770,genre:"アクションRPG",s:0,x:0},
+{id:692,title:"XakII",hard:"PC-8801",year:1990,maker:"マイクロキャビン",price:880,genre:"アクションRPG",s:0,x:0},
+{id:691,title:"ウィバーン",hard:"PC-8801",year:1986,maker:"アルシスソフトウェア",price:770,genre:"アクションRPG",s:0,x:0},
+{id:561,title:"ジグソーアドベンチャー",hard:"PC-8801",year:1984,maker:"システムソフト",price:770,genre:"パズル",s:0,x:0},
+{id:548,title:"Mr.Bump",hard:"PC-8801",year:1986,maker:"メサイヤ（extreme）",price:770,genre:"アクション",s:0,x:0},
+{id:533,title:"デーモンズリング",hard:"PC-8801",year:1984,maker:"日本ファルコム",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:520,title:"THE SCREAMER",hard:"PC-8801",year:1985,maker:"創現",price:770,genre:"RPG",s:0,x:0},
+{id:508,title:"メイドゥム",hard:"PC-8801",year:1986,maker:"メサイヤ（extreme）",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:504,title:"エルスリード",hard:"PC-8801",year:1987,maker:"メサイヤ（extreme）",price:770,genre:"シミュレーション",s:0,x:0},
+{id:502,title:"大脱走",hard:"PC-8801",year:1985,maker:"キャリーラボ",price:770,genre:"アクション",s:0,x:1},
+{id:501,title:"ガイフレーム",hard:"PC-8801",year:1987,maker:"メサイヤ（extreme）",price:770,genre:"シミュレーション",s:0,x:0},
+{id:500,title:"黄金の墓",hard:"PC-8801",year:1983,maker:"創現",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:498,title:"ライトニングバッカス",hard:"PC-8801",year:1989,maker:"メサイヤ（extreme）",price:770,genre:"シミュレーション",s:0,x:0},
+{id:497,title:"キャンペーン版大戦略II",hard:"PC-8801",year:1989,maker:"システムソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:490,title:"ミオのミステリーアドベンチャー",hard:"PC-8801",year:1983,maker:"システムソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:489,title:"ガイアの紋章",hard:"PC-8801",year:1987,maker:"メサイヤ（extreme）",price:770,genre:"シミュレーション",s:0,x:0},
+{id:477,title:"YAKSA",hard:"PC-8801",year:1988,maker:"エディア（日本テレネット）",price:770,genre:"アクションRPG",s:0,x:0},
+{id:471,title:"XZRII",hard:"PC-8801",year:1988,maker:"エディア（日本テレネット）",price:770,genre:"アクションRPG",s:0,x:0},
+{id:469,title:"XZR 〜破戒の偶像〜",hard:"PC-8801",year:1988,maker:"エディア（日本テレネット）",price:770,genre:"アクションRPG",s:0,x:0},
+{id:468,title:"怨霊戦記",hard:"PC-8801",year:1988,maker:"スタジオＷＩＮＧ",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:466,title:"SA・ZI・RI",hard:"PC-8801",year:1988,maker:"エディア（日本テレネット）",price:770,genre:"アクション",s:0,x:0},
+{id:465,title:"ティル・ナ・ノーグ",hard:"PC-8801",year:1990,maker:"システムソフト",price:770,genre:"RPG",s:0,x:0},
+{id:462,title:"パラディン",hard:"PC-8801",year:1985,maker:"ボーステック",price:770,genre:"RPG",s:0,x:0},
+{id:461,title:"アグレス",hard:"PC-8801",year:1986,maker:"リバーヒルソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:456,title:"ジャグラーストーン",hard:"PC-8801",year:1985,maker:"リバーヒルソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:447,title:"トリッキー",hard:"PC-8801",year:1984,maker:"エディア（日本テレネット）",price:770,genre:"アクション",s:0,x:0},
+{id:446,title:"ゾーディアック",hard:"PC-8801",year:1985,maker:"リバーヒルソフト",price:770,genre:"アドベンチャー",s:0,x:1},
+{id:443,title:"ヒロトンウォーズ",hard:"PC-8801",year:1983,maker:"キャリーラボ",price:770,genre:"シューティング",s:0,x:0},
+{id:438,title:"ガンマー5",hard:"PC-8801",year:1986,maker:"呉ソフトウェア工房",price:770,genre:"シューティング",s:0,x:0},
+{id:414,title:"サイキックシティ",hard:"PC-8801",year:1984,maker:"HOT-B",price:770,genre:"RPG",s:0,x:0},
+{id:413,title:"HARAKIRI",hard:"PC-8801",year:1990,maker:"ゲームアーツ",price:770,genre:"シミュレーション",s:0,x:0},
+{id:362,title:"大戦略88",hard:"PC-8801",year:1986,maker:"システムソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:317,title:"斬〜夜叉円舞曲〜",hard:"PC-8801",year:1990,maker:"エディア（日本テレネット）",price:770,genre:"シミュレーション",s:0,x:0},
+{id:277,title:"オホーツクに消ゆ",hard:"PC-8801",year:1984,maker:"エンターブレイン",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:267,title:"ＬＵＸＳＯＲ",hard:"PC-8801",year:1987,maker:"エディア（日本テレネット）",price:770,genre:"シューティング",s:0,x:0},
+{id:255,title:"夢幻戦士ヴァリスII",hard:"PC-8801",year:1989,maker:"エディア（日本テレネット）",price:770,genre:"アクション",s:0,x:0},
+{id:250,title:"ARCUS",hard:"PC-8801",year:1988,maker:"エディア（日本テレネット）",price:770,genre:"RPG",s:0,x:0},
+{id:241,title:"カーマイン",hard:"PC-8801",year:1987,maker:"マイクロキャビン",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:237,title:"英雄伝説サーガ",hard:"PC-8801",year:1984,maker:"マイクロキャビン",price:770,genre:"アクション",s:0,x:1},
+{id:200,title:"ザ・スキーム",hard:"PC-8801",year:1988,maker:"ボーステック",price:0,genre:"アクションRPG",s:0,x:0},
+{id:193,title:"アグニの石",hard:"PC-8801",year:1988,maker:"ハミングバードソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:179,title:"ラプテック",hard:"PC-8801",year:1985,maker:"dB-SOFT",price:660,genre:"アクション",s:0,x:0},
+{id:178,title:"魔界復活",hard:"PC-8801",year:1987,maker:"スタジオＷＩＮＧ",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:177,title:"デストラクション上巻",hard:"PC-8801",year:1989,maker:"スタジオＷＩＮＧ",price:660,genre:"アドベンチャー",s:0,x:0},
+{id:176,title:"デストラクション下巻",hard:"PC-8801",year:1990,maker:"スタジオＷＩＮＧ",price:660,genre:"アドベンチャー",s:0,x:0},
+{id:175,title:"波動の標的",hard:"PC-8801",year:1987,maker:"スタジオＷＩＮＧ",price:660,genre:"アドベンチャー",s:0,x:0},
+{id:168,title:"道化師殺人事件",hard:"PC-8801",year:1985,maker:"シンキングラビット",price:770,genre:"アドベンチャー",s:0,x:1},
+{id:167,title:"THE MAN I LOVE",hard:"PC-8801",year:1987,maker:"シンキングラビット",price:660,genre:"アドベンチャー",s:0,x:0},
+{id:165,title:"マデリーン",hard:"PC-8801",year:1987,maker:"シンキングラビット",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:163,title:"ヴァルナ",hard:"PC-8801",year:1989,maker:"システムサコム",price:770,genre:"アクションRPG",s:0,x:0},
+{id:161,title:"シャティ",hard:"PC-8801",year:1988,maker:"システムサコム",price:660,genre:"アドベンチャー",s:0,x:0},
+{id:157,title:"ドーム",hard:"PC-8801",year:1988,maker:"システムサコム",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:149,title:"コズミックソルジャー",hard:"PC-8801",year:1985,maker:"工画堂スタジオ",price:770,genre:"RPG",s:0,x:0},
+{id:102,title:"Genji",hard:"PC-8801",year:1988,maker:"HOT-B",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:99,title:"闇の壱与伝説",hard:"PC-8801",year:1989,maker:"HOT-B",price:660,genre:"アドベンチャー",s:0,x:0},
+{id:98,title:"カレイドスコープ#1、#2（発汗惑星）",hard:"PC-8801",year:1985,maker:"HOT-B",price:550,genre:"RPG",s:0,x:0},
+{id:94,title:"神の聖都",hard:"PC-8801",year:1989,maker:"パンサーソフト",price:440,genre:"アドベンチャー",s:0,x:0},
+{id:41,title:"SUPER大戦略",hard:"PC-8801",year:1988,maker:"システムソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:39,title:"マスターオブモンスターズ",hard:"PC-8801",year:1988,maker:"システムソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:9117206,title:"A列車で行こう",hard:"PC-8801 Switch",year:1985,maker:"アートディンク",price:880,genre:"シミュレーション",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000117206"},
+{id:9111907,title:"エギー",hard:"PC-8801 Switch",year:1985,maker:"ボーステック",price:770,genre:"アクション",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000111907"},
+{id:9115051,title:"カレイジアスペルセウス",hard:"PC-8801 Switch",year:1984,maker:"コスモスコンピューター",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000115051"},
+{id:9104782,title:"キス・オブ・マーダー 殺意の接吻",hard:"PC-8801 Switch",year:1987,maker:"リバーヒルソフト",price:880,genre:"アドベンチャー",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000104782"},
+{id:9122207,title:"ゾーディアック",hard:"PC-8801 Switch",year:1985,maker:"リバーヒルソフト",price:880,genre:"アドベンチャー",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000122207"},
+{id:9077938,title:"トップルジップ",hard:"PC-8801 Switch",year:1986,maker:"ボーステック",price:770,genre:"アクション",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000077938"},
+{id:9082106,title:"トリトーン",hard:"PC-8801 Switch",year:1985,maker:"クリエイティブ・ブレイン",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000082106"},
+{id:9123603,title:"は〜りぃふぉっくす",hard:"PC-8801 Switch",year:1984,maker:"マイクロキャビン",price:880,genre:"アドベンチャー",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000123603"},
+{id:9075448,title:"ハイドライド",hard:"PC-8801 Switch",year:1984,maker:"T&E SOFT",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000075448"},
+{id:9079369,title:"ハイドライドII",hard:"PC-8801 Switch",year:1985,maker:"T&E SOFT",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000079369"},
+{id:9096252,title:"マンハッタン・レクイエム 闇に翔ぶ天使たち",hard:"PC-8801 Switch",year:1987,maker:"リバーヒルソフト",price:880,genre:"アドベンチャー",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000096252"},
+{id:9088827,title:"リグラス 魂の回帰",hard:"PC-8801 Switch",year:1986,maker:"ランダムハウス",price:880,genre:"RPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000088827"},
+{id:9071707,title:"レリクス",hard:"PC-8801 Switch",year:1987,maker:"ボーステック",price:880,genre:"アクション",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000071707"},
+{id:9092850,title:"英雄伝説サーガ",hard:"PC-8801 Switch",year:1984,maker:"マイクロキャビン",price:880,genre:"アクション",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000092850"},
+{id:9086230,title:"殺人倶楽部",hard:"PC-8801 Switch",year:1986,maker:"リバーヒルソフト",price:880,genre:"アドベンチャー",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000086230"},
+{id:9086233,title:"太陽の神殿 -ASTEKA II-",hard:"PC-8801 Switch",year:1986,maker:"日本ファルコム",price:880,genre:"アドベンチャー",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000086233"},
+{id:9103317,title:"大脱走",hard:"PC-8801 Switch",year:1985,maker:"キャリーラボ",price:880,genre:"アクション",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000103317"},
+{id:9121637,title:"道化師殺人事件",hard:"PC-8801 Switch",year:1985,maker:"シンキングラビット",price:880,genre:"アドベンチャー",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000121637"},
+{id:9105705,title:"覇邪の封印",hard:"PC-8801 Switch",year:1986,maker:"工画堂スタジオ",price:880,genre:"RPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000105705"},
+{id:9097448,title:"夢幻の心臓",hard:"PC-8801 Switch",year:1984,maker:"クリスタルソフト",price:880,genre:"RPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000097448"},
+{id:9103327,title:"夢幻の心臓II",hard:"PC-8801 Switch",year:1985,maker:"クリスタルソフト",price:880,genre:"RPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000103327"},
+{id:9076732,title:"妖怪探偵ちまちま",hard:"PC-8801 Switch",year:1984,maker:"ボーステック",price:770,genre:"アクション",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000076732"},
+{id:2094,title:"クリムゾンII 邪神の逆襲",hard:"PC-8801mkIISR",year:1989,maker:"クリスタルソフト",price:0,genre:"RPG",s:0,x:1},
+{id:1915,title:"ジハード",hard:"PC-8801mkIISR",year:1987,maker:"クリスタルソフト",price:0,genre:"アクションRPG",s:0,x:0},
+{id:1908,title:"プロヴィデンス",hard:"PC-8801mkIISR",year:1989,maker:"システムサコム",price:0,genre:"アクションRPG",s:0,x:0},
+{id:1863,title:"サイオブレード",hard:"PC-8801mkIISR",year:1988,maker:"T&E SOFT",price:0,genre:"アドベンチャー",s:0,x:0},
+{id:1827,title:"アドヴァンスド ファンタジアン",hard:"PC-8801mkIISR",year:1988,maker:"クリスタルソフト",price:550,genre:"RPG",s:0,x:0},
+{id:1801,title:"クリムゾンIII",hard:"PC-8801mkIISR",year:1990,maker:"クリスタルソフト",price:550,genre:"RPG",s:0,x:0},
+{id:1794,title:"クリムゾン",hard:"PC-8801mkIISR",year:1987,maker:"クリスタルソフト",price:0,genre:"RPG",s:0,x:1},
+{id:1772,title:"バビロン",hard:"PC-8801mkIISR",year:1986,maker:"クリスタルソフト",price:0,genre:"アクションRPG",s:0,x:1},
+{id:1692,title:"ロストパワー",hard:"PC-8801mkIISR",year:1986,maker:"ウィンキーソフト",price:0,genre:"RPG",s:0,x:0},
+{id:1671,title:"ウォーニング",hard:"PC-8801mkIISR",year:1987,maker:"コスモスコンピューター",price:550,genre:"シミュレーションRPG",s:0,x:0},
+{id:1661,title:"バトルゴリラ",hard:"PC-8801mkIISR",year:1988,maker:"クリスタルソフト",price:550,genre:"シミュレーション",s:0,x:0},
+{id:1601,title:"未来",hard:"PC-8801mkIISR",year:1986,maker:"クリエイティブ・ブレイン",price:880,genre:"アクションRPG",s:0,x:1},
+{id:1555,title:"ディーヴァ",hard:"PC-8801mkIISR",year:1987,maker:"T&E SOFT",price:550,genre:"シミュレーション",s:0,x:0},
+{id:1551,title:"ファイアーホーク",hard:"PC-8801mkIISR",year:1989,maker:"ゲームアーツ",price:880,genre:"アクションシューティング",s:0,x:0},
+{id:1547,title:"アメリカンサクセス",hard:"PC-8801mkIISR",year:1988,maker:"ウィンキーソフト",price:0,genre:"テーブル",s:0,x:0},
+{id:1546,title:"テグザー",hard:"PC-8801mkIISR",year:1985,maker:"ゲームアーツ",price:880,genre:"アクションシューティング",s:0,x:1},
+{id:1539,title:"ライレーン",hard:"PC-8801mkIISR",year:1987,maker:"BPS",price:330,genre:"アクション",s:0,x:0},
+{id:1516,title:"サイオブレード",hard:"PC-8801mkIISR",year:1988,maker:"T&E SOFT",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:1511,title:"アルゴー",hard:"PC-8801mkIISR",year:1986,maker:"呉ソフトウェア工房",price:880,genre:"RPG",s:0,x:0},
+{id:1500,title:"夢幻の心臓III",hard:"PC-8801mkIISR",year:1990,maker:"クリスタルソフト",price:770,genre:"RPG",s:0,x:1},
+{id:1493,title:"イースII",hard:"PC-8801mkIISR",year:1988,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:1},
+{id:1288,title:"ザ・スキーム",hard:"PC-8801mkIISR",year:1988,maker:"ボーステック",price:0,genre:"アクションRPG",s:0,x:1},
+{id:1273,title:"ぽっぷるメイル",hard:"PC-8801mkIISR",year:1991,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:1},
+{id:1242,title:"スタートレーダー",hard:"PC-8801mkIISR",year:1989,maker:"日本ファルコム",price:880,genre:"シューティング",s:0,x:1},
+{id:1235,title:"ワンダラーズ フロム イース",hard:"PC-8801mkIISR",year:1989,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:1},
+{id:1222,title:"ルーンワース 黒衣の貴公子",hard:"PC-8801mkIISR",year:1990,maker:"T&E SOFT",price:0,genre:"アクションRPG",s:0,x:0},
+{id:1131,title:"サイキックウォー",hard:"PC-8801mkIISR",year:1987,maker:"工画堂スタジオ",price:880,genre:"RPG",s:0,x:0},
+{id:751,title:"ドラゴンスレイヤー英雄伝説",hard:"PC-8801mkIISR",year:1989,maker:"日本ファルコム",price:880,genre:"RPG",s:0,x:1},
+{id:678,title:"ダイナソア",hard:"PC-8801mkIISR",year:1990,maker:"日本ファルコム",price:880,genre:"RPG",s:0,x:1},
+{id:522,title:"イース",hard:"PC-8801mkIISR",year:1987,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:1},
+{id:9091882,title:"アークティック",hard:"PC-8801mkIISR Switch",year:1988,maker:"アートディンク",price:880,genre:"パズル",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000091882"},
+{id:9084233,title:"アルギースの翼",hard:"PC-8801mkIISR Switch",year:1988,maker:"工画堂スタジオ",price:880,genre:"RPG",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000084233"},
+{id:9075600,title:"イース",hard:"PC-8801mkIISR Switch",year:1987,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000075600"},
+{id:9077526,title:"イースII",hard:"PC-8801mkIISR Switch",year:1988,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000077526"},
+{id:9091052,title:"カーマイン88",hard:"PC-8801mkIISR Switch",year:1987,maker:"マイクロキャビン",price:880,genre:"アドベンチャー",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000091052"},
+{id:9089941,title:"クリムゾン",hard:"PC-8801mkIISR Switch",year:1987,maker:"クリスタルソフト",price:880,genre:"RPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000089941"},
+{id:9094157,title:"クリムゾンII 邪神の逆襲",hard:"PC-8801mkIISR Switch",year:1989,maker:"クリスタルソフト",price:880,genre:"RPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000094157"},
+{id:9088626,title:"ザ・スキーム",hard:"PC-8801mkIISR Switch",year:1988,maker:"ボーステック",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000088626"},
+{id:9078696,title:"サーク",hard:"PC-8801mkIISR Switch",year:1989,maker:"マイクロキャビン",price:880,genre:"アクションRPG",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000078696"},
+{id:9101662,title:"サーク ガゼルの塔",hard:"PC-8801mkIISR Switch",year:1991,maker:"マイクロキャビン",price:880,genre:"RPG",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000101662"},
+{id:9087838,title:"サークII",hard:"PC-8801mkIISR Switch",year:1990,maker:"マイクロキャビン",price:880,genre:"アクションRPG",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000087838"},
+{id:9073916,title:"ザナドゥ",hard:"PC-8801mkIISR Switch",year:1985,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000073916"},
+{id:9084005,title:"ザナドゥ シナリオII",hard:"PC-8801mkIISR Switch",year:1985,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000084005"},
+{id:9086058,title:"シルバーゴースト",hard:"PC-8801mkIISR Switch",year:1988,maker:"呉ソフトウェア工房",price:880,genre:"シミュレーション",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000086058"},
+{id:9075288,title:"シルフィード",hard:"PC-8801mkIISR Switch",year:1987,maker:"ゲームアーツ",price:880,genre:"シューティング",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000075288"},
+{id:9089944,title:"スーパーゼノン ガンマー5",hard:"PC-8801mkIISR Switch",year:1986,maker:"呉ソフトウェア工房",price:880,genre:"シューティング",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000089944"},
+{id:9086227,title:"スタークルーザー",hard:"PC-8801mkIISR Switch",year:1988,maker:"アルシスソフトウェア",price:880,genre:"アクションRPG",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000086227"},
+{id:9084236,title:"スタートレーダー",hard:"PC-8801mkIISR Switch",year:1989,maker:"日本ファルコム",price:880,genre:"シューティング",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000084236"},
+{id:9082109,title:"セイレーン",hard:"PC-8801mkIISR Switch",year:1987,maker:"マイクロキャビン",price:880,genre:"アドベンチャー",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000082109"},
+{id:9081534,title:"ソーサリアン",hard:"PC-8801mkIISR Switch",year:1988,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000081534"},
+{id:9087760,title:"ダイナソア",hard:"PC-8801mkIISR Switch",year:1990,maker:"日本ファルコム",price:880,genre:"RPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000087760"},
+{id:9073125,title:"テグザー",hard:"PC-8801mkIISR Switch",year:1985,maker:"ゲームアーツ",price:880,genre:"アクションシューティング",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000073125"},
+{id:9084561,title:"ドラゴンスレイヤー英雄伝説",hard:"PC-8801mkIISR Switch",year:1989,maker:"日本ファルコム",price:880,genre:"RPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000084561"},
+{id:9088830,title:"ドラゴンスレイヤー英雄伝説II",hard:"PC-8801mkIISR Switch",year:1992,maker:"日本ファルコム",price:880,genre:"RPG",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000088830"},
+{id:9077169,title:"ハイドライド3",hard:"PC-8801mkIISR Switch",year:1987,maker:"T&E SOFT",price:880,genre:"アクションRPG",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000077169"},
+{id:9094685,title:"ハウ・メニ・ロボット",hard:"PC-8801mkIISR Switch",year:1988,maker:"アートディンク",price:880,genre:"パズル",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000094685"},
+{id:9088896,title:"バビロン",hard:"PC-8801mkIISR Switch",year:1986,maker:"クリスタルソフト",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000088896"},
+{id:9122989,title:"へらくれす",hard:"PC-8801mkIISR Switch",year:1986,maker:"工画堂スタジオ",price:880,genre:"パズル",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000122989"},
+{id:9083443,title:"ぽっぷるメイル",hard:"PC-8801mkIISR Switch",year:1991,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000083443"},
+{id:9076252,title:"メルヘンヴェール",hard:"PC-8801mkIISR Switch",year:1985,maker:"システムサコム",price:880,genre:"アクションRPG",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000076252"},
+{id:9099364,title:"ラプラスの魔",hard:"PC-8801mkIISR Switch",year:1987,maker:"ハミングバードソフト",price:880,genre:"RPG",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000099364"},
+{id:9079366,title:"ワンダラーズ フロム イース",hard:"PC-8801mkIISR Switch",year:1989,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000079366"},
+{id:9095260,title:"未来",hard:"PC-8801mkIISR Switch",year:1986,maker:"クリエイティブ・ブレイン",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000095260"},
+{id:9117668,title:"夢幻の心臓III",hard:"PC-8801mkIISR Switch",year:1990,maker:"クリスタルソフト",price:880,genre:"RPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000117668"},
+{id:9118940,title:"琥珀色の遺言",hard:"PC-8801mkIISR Switch",year:1988,maker:"リバーヒルソフト",price:880,genre:"アドベンチャー",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000118940"},
+{id:1993,title:"琥珀色の遺言",hard:"PC-9801",year:1988,maker:"リバーヒルソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:1991,title:"ダークセラフィム",hard:"PC-9801",year:1995,maker:"呉ソフトウェア工房",price:770,genre:"RPG",s:0,x:0},
+{id:1987,title:"デスブリンガー",hard:"PC-9801",year:1989,maker:"エディア（日本テレネット）",price:880,genre:"RPG",s:0,x:0},
+{id:1985,title:"ルーンワース 黒衣の貴公子",hard:"PC-9801",year:1990,maker:"T&E SOFT",price:0,genre:"アクションRPG",s:0,x:1},
+{id:1984,title:"怨霊戦記",hard:"PC-9801",year:1989,maker:"スタジオＷＩＮＧ",price:990,genre:"アドベンチャー",s:0,x:0},
+{id:1978,title:"殺人倶楽部",hard:"PC-9801",year:1986,maker:"リバーヒルソフト",price:990,genre:"アドベンチャー",s:0,x:0},
+{id:1974,title:"鉄甲旗艦アトラゴン",hard:"PC-9801",year:1995,maker:"ムービック",price:990,genre:"アドベンチャー",s:0,x:0},
+{id:1970,title:"クリムゾンIII",hard:"PC-9801",year:1990,maker:"クリスタルソフト",price:550,genre:"RPG",s:0,x:0},
+{id:1969,title:"ダブルイーグル",hard:"PC-9801",year:1989,maker:"アートディンク",price:880,genre:"シミュレーション",s:0,x:0},
+{id:1939,title:"エリュシオン",hard:"PC-9801",year:1986,maker:"システムソフト",price:770,genre:"RPG",s:0,x:0},
+{id:1935,title:"DUEL98",hard:"PC-9801",year:1990,maker:"呉ソフトウェア工房",price:770,genre:"シミュレーション",s:0,x:0},
+{id:1929,title:"ミッドガルツ",hard:"PC-9801",year:1989,maker:"エディア（日本テレネット）",price:770,genre:"シューティング",s:0,x:0},
+{id:1904,title:"らっきょ喰うカーバンクル ディスクステーション98 20号収録版",hard:"PC-9801",year:1992,maker:"コンパイル",price:990,genre:"アクション",s:0,x:0},
+{id:1886,title:"あーくしゅ",hard:"PC-9801",year:1990,maker:"エディア（日本テレネット）",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:1880,title:"ハイドライド",hard:"PC-9801",year:1985,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1869,title:"遊兎伝",hard:"PC-9801",year:1989,maker:"システムソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:1860,title:"らっきょ喰うカーバンクル ディスクステーションBookタイプ 1号収録版",hard:"PC-9801",year:1993,maker:"コンパイル",price:990,genre:"アクション",s:0,x:0},
+{id:1851,title:"クリスタルチェイサー～天空の魔晶球～-R",hard:"PC-9801",year:2023,maker:"WOLF＜CC-R＞TEAM",price:990,genre:"アドベンチャー",s:0,x:1},
+{id:1841,title:"ロードス島戦記 灰色の魔女",hard:"PC-9801",year:1988,maker:"ハミングバードソフト",price:990,genre:"RPG",s:0,x:0},
+{id:1832,title:"ソード・ワールドPC",hard:"PC-9801",year:1992,maker:"T&E SOFT",price:1100,genre:"RPG",s:0,x:0},
+{id:1809,title:"メルヘンヴェールII",hard:"PC-9801",year:1986,maker:"システムサコム",price:550,genre:"アクションRPG",s:0,x:1},
+{id:1805,title:"ハイドライド3SV",hard:"PC-9801",year:1989,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:1},
+{id:1797,title:"ソードダンサー",hard:"PC-9801",year:1992,maker:"エンターグラム",price:1100,genre:"アクションRPG",s:0,x:0},
+{id:1784,title:"幻世捕物帳",hard:"PC-9801",year:1996,maker:"コンパイル",price:550,genre:"RPG",s:0,x:0},
+{id:1704,title:"ディーヴァ",hard:"PC-9801",year:1987,maker:"T&E SOFT",price:550,genre:"シミュレーション",s:0,x:0},
+{id:1622,title:"WOOM",hard:"PC-9801",year:1984,maker:"システムサコム",price:0,genre:"アクション",s:0,x:0},
+{id:1598,title:"サイレントメビウス",hard:"PC-9801",year:1990,maker:"ガイナックス",price:990,genre:"アドベンチャー",s:0,x:0},
+{id:1588,title:"マスター・オブ・モンスターズfinal",hard:"PC-9801",year:1992,maker:"システムソフト",price:1100,genre:"シミュレーション",s:0,x:0},
+{id:1570,title:"ビッグオナー",hard:"PC-9801",year:1992,maker:"アートディンク",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1530,title:"ルーンワース3",hard:"PC-9801",year:1991,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1528,title:"栄冠は君に2",hard:"PC-9801",year:1991,maker:"アートディンク",price:880,genre:"シミュレーション",s:0,x:0},
+{id:1526,title:"ルーンワース2",hard:"PC-9801",year:1991,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:1},
+{id:1520,title:"天下統一",hard:"PC-9801",year:1989,maker:"システムソフト",price:1100,genre:"シミュレーション",s:0,x:0},
+{id:1512,title:"マスターオブモンスターズII＋シナリオ集",hard:"PC-9801",year:1991,maker:"システムソフト",price:1650,genre:"シミュレーション",s:0,x:0},
+{id:1501,title:"関ヶ原",hard:"PC-9801",year:1991,maker:"アートディンク",price:880,genre:"シミュレーション",s:0,x:0},
+{id:1497,title:"英雄伝説IV 朱紅い雫",hard:"PC-9801",year:1996,maker:"日本ファルコム",price:990,genre:"RPG",s:0,x:0},
+{id:1491,title:"緋王伝",hard:"PC-9801",year:1992,maker:"エディア（日本テレネット）",price:770,genre:"シミュレーション",s:0,x:0},
+{id:1489,title:"ブランディッシュ3",hard:"PC-9801",year:1994,maker:"日本ファルコム",price:990,genre:"アクションRPG",s:0,x:0},
+{id:1484,title:"英雄伝説III 白き魔女 リニューアル",hard:"PC-9801",year:1994,maker:"日本ファルコム",price:990,genre:"RPG",s:0,x:0},
+{id:1478,title:"栄冠は君に",hard:"PC-9801",year:1990,maker:"アートディンク",price:880,genre:"シミュレーション",s:0,x:0},
+{id:1476,title:"ドラゴンスレイヤー英雄伝説II",hard:"PC-9801",year:1992,maker:"日本ファルコム",price:990,genre:"RPG",s:0,x:0},
+{id:1473,title:"ARCTIC",hard:"PC-9801",year:1988,maker:"アートディンク",price:990,genre:"パズル",s:0,x:0},
+{id:1469,title:"ハウ・メニ・ロボット",hard:"PC-9801",year:1987,maker:"アートディンク",price:990,genre:"パズル",s:0,x:0},
+{id:1463,title:"パワードール",hard:"PC-9801",year:1994,maker:"工画堂スタジオ",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1462,title:"リバイバルザナドゥII",hard:"PC-9801",year:1995,maker:"日本ファルコム",price:990,genre:"アクションRPG",s:0,x:1},
+{id:1459,title:"トキオ",hard:"PC-9801",year:1992,maker:"アートディンク",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1455,title:"Revival Xanadu EASY Ver.",hard:"PC-9801",year:1995,maker:"日本ファルコム",price:990,genre:"アクションRPG",s:0,x:1},
+{id:1449,title:"ワンダラーズ フロム イース",hard:"PC-9801",year:1989,maker:"日本ファルコム",price:990,genre:"アクションRPG",s:0,x:0},
+{id:1445,title:"イースII",hard:"PC-9801",year:1988,maker:"日本ファルコム",price:990,genre:"アクションRPG",s:0,x:0},
+{id:1440,title:"イース",hard:"PC-9801",year:1987,maker:"日本ファルコム",price:990,genre:"アクションRPG",s:0,x:0},
+{id:1436,title:"新撰組 幕末幻視行（特典原画PDF付き）",hard:"PC-9801",year:1991,maker:"日本テレネット",price:990,genre:"アドベンチャー",s:0,x:0},
+{id:1434,title:"ブランディッシュ2",hard:"PC-9801",year:1993,maker:"日本ファルコム",price:990,genre:"アクションRPG",s:0,x:0},
+{id:1428,title:"シュヴァルツシルト 狂嵐の銀河",hard:"PC-9801",year:1988,maker:"工画堂スタジオ",price:990,genre:"シミュレーション",s:0,x:1},
+{id:1425,title:"ロードモナーク",hard:"PC-9801",year:1991,maker:"日本ファルコム",price:990,genre:"シミュレーション",s:0,x:1},
+{id:1419,title:"スタートレーダー",hard:"PC-9801",year:1989,maker:"日本ファルコム",price:990,genre:"シューティング",s:0,x:0},
+{id:1414,title:"ぽっぷるメイル",hard:"PC-9801",year:1992,maker:"日本ファルコム",price:990,genre:"アクションRPG",s:0,x:0},
+{id:1412,title:"クリスタルチェイサー",hard:"PC-9801",year:1991,maker:"日本テレネット",price:990,genre:"アドベンチャー",s:0,x:0},
+{id:1386,title:"トップルジップ",hard:"PC-9801",year:1987,maker:"ボーステック",price:0,genre:"アクション",s:0,x:0},
+{id:1385,title:"ドラゴンスレイヤーVI 英雄伝説",hard:"PC-9801",year:1990,maker:"日本ファルコム",price:990,genre:"RPG",s:0,x:0},
+{id:1376,title:"ブランディッシュ リニューアル",hard:"PC-9801",year:1995,maker:"日本ファルコム",price:990,genre:"アクションRPG",s:0,x:0},
+{id:1365,title:"サブナック",hard:"PC-9801",year:1991,maker:"工画堂スタジオ",price:990,genre:"パズル",s:0,x:0},
+{id:1360,title:"ラプラスの魔",hard:"PC-9801",year:1987,maker:"ハミングバードソフト",price:550,genre:"RPG",s:0,x:0},
+{id:1343,title:"サイオブレード",hard:"PC-9801",year:1989,maker:"T&E SOFT",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:1329,title:"道化師殺人事件",hard:"PC-9801",year:1985,maker:"シンキングラビット",price:990,genre:"アドベンチャー",s:0,x:0},
+{id:1325,title:"SUPER大戦略98",hard:"PC-9801",year:1988,maker:"システムソフト",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1320,title:"魔晶伝紀ラ・ヴァルー",hard:"PC-9801",year:1989,maker:"工画堂スタジオ",price:990,genre:"RPG",s:0,x:0},
+{id:1250,title:"ファイナルブレイカー",hard:"PC-9801",year:1993,maker:"システムソフト",price:990,genre:"シミュレーションRPG",s:0,x:0},
+{id:1240,title:"エテミブル −天壌無窮−",hard:"PC-9801",year:1995,maker:"グローディア",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1216,title:"バイブルマスター2",hard:"PC-9801",year:1994,maker:"グローディア",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1199,title:"GENESIS",hard:"PC-9801",year:1987,maker:"スクウェア・エニックス（旧スクウェア）",price:990,genre:"RPG",s:0,x:0},
+{id:1192,title:"A列車で行こう4",hard:"PC-9801",year:1993,maker:"アートディンク",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1186,title:"WILL −THE DEATH TRAP II−",hard:"PC-9801",year:1985,maker:"スクウェア・エニックス（旧スクウェア）",price:990,genre:"アドベンチャー",s:0,x:0},
+{id:1178,title:"THE DEATH TRAP",hard:"PC-9801",year:1984,maker:"スクウェア・エニックス（旧スクウェア）",price:990,genre:"アドベンチャー",s:0,x:0},
+{id:1171,title:"ALPHA",hard:"PC-9801",year:1986,maker:"スクウェア・エニックス（旧スクウェア）",price:990,genre:"アドベンチャー",s:0,x:0},
+{id:1167,title:"A列車で行こうIII",hard:"PC-9801",year:1990,maker:"アートディンク",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1162,title:"ナビチューン・ドラゴン航海記",hard:"PC-9801",year:1990,maker:"工画堂スタジオ",price:990,genre:"RPG",s:0,x:0},
+{id:1161,title:"バイブルマスター",hard:"PC-9801",year:1993,maker:"グローディア",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1134,title:"アートジグソー Vol.3 ファンタスティック",hard:"PC-9801",year:1992,maker:"システムソフト",price:990,genre:"パズル",s:0,x:0},
+{id:1118,title:"アートジグソー Vol.1 スーパーウェポン",hard:"PC-9801",year:1992,maker:"システムソフト",price:990,genre:"パズル",s:0,x:0},
+{id:1116,title:"ジャパンバッシング",hard:"PC-9801",year:1992,maker:"システムソフト",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1108,title:"ブリッツクリーク",hard:"PC-9801",year:1990,maker:"システムソフト",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1094,title:"零戦記",hard:"PC-9801",year:1993,maker:"システムソフト",price:990,genre:"シューティング",s:0,x:0},
+{id:1072,title:"銀河",hard:"PC-9801",year:1989,maker:"システムソフト",price:990,genre:"テーブル",s:0,x:0},
+{id:1066,title:"ティル・ナ・ノーグII カオスの警鐘",hard:"PC-9801",year:1989,maker:"システムソフト",price:990,genre:"RPG",s:0,x:0},
+{id:1050,title:"アートジグソーVol.2 プリティガール",hard:"PC-9801",year:1992,maker:"システムソフト",price:990,genre:"パズル",s:0,x:0},
+{id:1049,title:"TUNED HEART",hard:"PC-9801",year:1996,maker:"システムソフト",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1016,title:"カサブランカに愛を",hard:"PC-9801",year:1986,maker:"シンキングラビット",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:977,title:"アルギースの翼",hard:"PC-9801",year:1988,maker:"工画堂スタジオ",price:990,genre:"RPG",s:0,x:0},
+{id:926,title:"HEADQUARTERS アメリカの悪夢",hard:"PC-9801",year:1994,maker:"アルゴラボ",price:990,genre:"シミュレーション",s:0,x:0},
+{id:898,title:"獣神ローガス",hard:"PC-9801",year:1988,maker:"ランダムハウス",price:990,genre:"アクション",s:0,x:0},
+{id:860,title:"HAMLET",hard:"PC-9801",year:1993,maker:"パンサーソフト",price:990,genre:"アドベンチャー",s:0,x:0},
+{id:821,title:"Manhattan Requiem",hard:"PC-9801",year:1987,maker:"リバーヒルソフト",price:990,genre:"アドベンチャー",s:0,x:0},
+{id:804,title:"RELICS",hard:"PC-9801",year:1986,maker:"ボーステック",price:550,genre:"アクション",s:0,x:0},
+{id:796,title:"夢幻戦士ヴァリスII",hard:"PC-9801",year:1989,maker:"エディア（日本テレネット）",price:990,genre:"アクション",s:0,x:0},
+{id:729,title:"ファーストクイーン オルニック戦記",hard:"PC-9801",year:1988,maker:"呉ソフトウェア工房",price:880,genre:"シミュレーション",s:0,x:0},
+{id:723,title:"ハイウェイスター",hard:"PC-9801",year:1986,maker:"システムサコム",price:880,genre:"レース",s:0,x:0},
+{id:720,title:"ソーサリアン 追加シナリオ セレクテッド・ソーサリアン５",hard:"PC-9801",year:1990,maker:"日本ファルコム",price:550,genre:"アクションRPG",s:0,x:0},
+{id:715,title:"ソーサリアン 追加シナリオ セレクテッド・ソーサリアン４",hard:"PC-9801",year:1990,maker:"日本ファルコム",price:550,genre:"アクションRPG",s:0,x:0},
+{id:714,title:"ZONE",hard:"PC-9801",year:1985,maker:"システムサコム",price:880,genre:"アクション",s:0,x:0},
+{id:712,title:"ファーストクイーンIV",hard:"PC-9801",year:1994,maker:"呉ソフトウェア工房",price:880,genre:"シミュレーション",s:0,x:1},
+{id:710,title:"ソーサリアン 追加シナリオ セレクテッド・ソーサリアン３",hard:"PC-9801",year:1990,maker:"日本ファルコム",price:550,genre:"アクションRPG",s:0,x:0},
+{id:708,title:"ファーストクイーンIII",hard:"PC-9801",year:1993,maker:"呉ソフトウェア工房",price:880,genre:"シミュレーション",s:0,x:0},
+{id:707,title:"ソーサリアン 追加シナリオ セレクテッド・ソーサリアン２",hard:"PC-9801",year:1990,maker:"日本ファルコム",price:550,genre:"アクションRPG",s:0,x:0},
+{id:703,title:"ソーサリアン 追加シナリオ セレクテッド・ソーサリアン１",hard:"PC-9801",year:1989,maker:"日本ファルコム",price:550,genre:"アクションRPG",s:0,x:0},
+{id:700,title:"ソーサリアン 追加シナリオ ギルガメッシュ ソーサリアン",hard:"PC-9801",year:1990,maker:"日本ファルコム",price:550,genre:"アクションRPG",s:0,x:0},
+{id:698,title:"GE・TEN",hard:"PC-9801",year:1991,maker:"ホクショー",price:880,genre:"シミュレーション",s:0,x:0},
+{id:695,title:"WIZARDRY CRUSADERS of the DARK SAVANT",hard:"PC-9801",year:1994,maker:"ドリコム",price:1100,genre:"RPG",s:0,x:0},
+{id:694,title:"ソーサリアンNEWシナリオ Vol.1 宇宙からの訪問者",hard:"PC-9801",year:1989,maker:"日本ファルコム",price:550,genre:"アクションRPG",s:0,x:0},
+{id:690,title:"ソーサリアン 追加シナリオvol.3　ピラミッドソーサリアン",hard:"PC-9801",year:1988,maker:"日本ファルコム",price:550,genre:"アクションRPG",s:0,x:0},
+{id:687,title:"ソーサリアン 追加シナリオvol.2　戦国ソーサリアン",hard:"PC-9801",year:1988,maker:"日本ファルコム",price:550,genre:"アクションRPG",s:0,x:0},
+{id:683,title:"ソーサリアン 追加シナリオvol.1",hard:"PC-9801",year:1988,maker:"日本ファルコム",price:550,genre:"アクションRPG",s:0,x:0},
+{id:679,title:"ソーサリアン+ユーティリティーDISK",hard:"PC-9801",year:1987,maker:"日本ファルコム",price:1540,genre:"アクションRPG",s:0,x:0},
+{id:671,title:"太平洋の嵐DX",hard:"PC-9801",year:1988,maker:"システムソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:670,title:"ファーストクイーンⅡ 砂漠の女王",hard:"PC-9801",year:1990,maker:"呉ソフトウェア工房",price:880,genre:"シミュレーションRPG",s:0,x:0},
+{id:669,title:"ファンタジーナイト",hard:"PC-9801",year:1987,maker:"システムソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:667,title:"大海令 南海の死闘",hard:"PC-9801",year:1989,maker:"アートディンク",price:880,genre:"シミュレーション",s:0,x:0},
+{id:666,title:"エアーコンバットIII",hard:"PC-9801",year:1992,maker:"システムソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:665,title:"エルステディア",hard:"PC-9801",year:1993,maker:"風雅システム",price:880,genre:"アクションRPG",s:0,x:0},
+{id:664,title:"ロードオブパンツァーズ",hard:"PC-9801",year:1994,maker:"システムソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:663,title:"デッドフォース",hard:"PC-9801",year:1994,maker:"風雅システム",price:880,genre:"シミュレーション",s:0,x:0},
+{id:662,title:"エアーコンバットII",hard:"PC-9801",year:1991,maker:"システムソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:658,title:"SUZAKU",hard:"PC-9801",year:1992,maker:"エディア（日本テレネット）",price:770,genre:"RPG",s:0,x:0},
+{id:657,title:"アマランスIV",hard:"PC-9801",year:1995,maker:"風雅システム",price:880,genre:"RPG",s:0,x:0},
+{id:655,title:"アマランスIII",hard:"PC-9801",year:1994,maker:"風雅システム",price:880,genre:"RPG",s:0,x:0},
+{id:654,title:"アドバンスド・ロードモナーク",hard:"PC-9801",year:1991,maker:"日本ファルコム",price:990,genre:"シミュレーション",s:0,x:1},
+{id:651,title:"斬Ⅲ 天運我にあり",hard:"PC-9801",year:1993,maker:"エディア（日本テレネット）",price:770,genre:"シミュレーション",s:0,x:0},
+{id:647,title:"緋王伝Ⅱ",hard:"PC-9801",year:1993,maker:"エディア（日本テレネット）",price:770,genre:"シミュレーション",s:0,x:0},
+{id:646,title:"ATLASⅡ",hard:"PC-9801",year:1993,maker:"アートディンク",price:880,genre:"シミュレーション",s:0,x:0},
+{id:636,title:"デザートドラグーン",hard:"PC-9801",year:1993,maker:"テンキー",price:1100,genre:"シミュレーション",s:0,x:0},
+{id:633,title:"メルティランサー",hard:"PC-9801",year:1995,maker:"テンキー",price:1100,genre:"シミュレーション",s:0,x:0},
+{id:629,title:"エクスランダー",hard:"PC-9801",year:1993,maker:"マイクロビジョン",price:1100,genre:"シミュレーション",s:0,x:0},
+{id:624,title:"妖撃隊",hard:"PC-9801",year:1993,maker:"エディア（日本テレネット）",price:1100,genre:"RPG",s:0,x:0},
+{id:622,title:"メルヘンヴェールⅠ・Ⅱ",hard:"PC-9801",year:null,maker:"システムサコム",price:1650,genre:"アクションRPG",s:0,x:0},
+{id:619,title:"天舞+シナリオ集",hard:"PC-9801",year:1991,maker:"エディア（日本テレネット）",price:1320,genre:"シミュレーション",s:0,x:0},
+{id:616,title:"アマランスⅠ・Ⅱセット",hard:"PC-9801",year:null,maker:"風雅システム",price:1650,genre:"アクションRPG",s:0,x:0},
+{id:615,title:"東京トワイライトバスターズ",hard:"PC-9801",year:1995,maker:"日本テレネット",price:1100,genre:"アドベンチャー",s:0,x:0},
+{id:614,title:"ルーンワース1-2-3",hard:"PC-9801",year:null,maker:"T&E SOFT",price:2200,genre:"RPG",s:0,x:0},
+{id:613,title:"天下統一II",hard:"PC-9801",year:1991,maker:"システムソフト",price:1100,genre:"シミュレーション",s:0,x:0},
+{id:607,title:"幻世喜譚",hard:"PC-9801",year:1994,maker:"コンパイル",price:1100,genre:"RPG",s:0,x:0},
+{id:574,title:"ATLAS",hard:"PC-9801",year:1991,maker:"アートディンク",price:880,genre:"シミュレーション",s:0,x:0},
+{id:571,title:"機甲師団II",hard:"PC-9801",year:1992,maker:"アートディンク",price:880,genre:"シミュレーション",s:0,x:0},
+{id:570,title:"ダイナソア",hard:"PC-9801",year:1991,maker:"日本ファルコム",price:990,genre:"RPG",s:0,x:0},
+{id:568,title:"栄冠は君に３",hard:"PC-9801",year:1993,maker:"アートディンク",price:880,genre:"シミュレーション",s:0,x:0},
+{id:567,title:"サバッシュⅡ",hard:"PC-9801",year:1993,maker:"ポプコムソフト",price:770,genre:"RPG",s:0,x:0},
+{id:562,title:"機甲師団",hard:"PC-9801",year:1990,maker:"アートディンク",price:880,genre:"シミュレーション",s:0,x:0},
+{id:559,title:"大海令　〜大日本帝国海軍の軌跡〜",hard:"PC-9801",year:1988,maker:"アートディンク",price:880,genre:"シミュレーション",s:0,x:0},
+{id:545,title:"ティル・ナ・ノーグ",hard:"PC-9801",year:1987,maker:"システムソフト",price:770,genre:"RPG",s:0,x:0},
+{id:444,title:"遊兎伝",hard:"PC-9801",year:1989,maker:"システムソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:440,title:"英雄伝説サーガ",hard:"PC-9801",year:1984,maker:"マイクロキャビン",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:411,title:"Ｄ 欧州蜃気楼",hard:"PC-9801",year:1990,maker:"エディア（日本テレネット）",price:770,genre:"シミュレーション",s:0,x:0},
+{id:407,title:"天下御免",hard:"PC-9801",year:1994,maker:"アートディンク",price:880,genre:"シミュレーション",s:0,x:0},
+{id:389,title:"天舞　三国志正史",hard:"PC-9801",year:1991,maker:"エディア（日本テレネット）",price:770,genre:"シミュレーション",s:0,x:0},
+{id:343,title:"ARCUS 3",hard:"PC-9801",year:1991,maker:"エディア（日本テレネット）",price:770,genre:"RPG",s:0,x:0},
+{id:340,title:"KIGEN",hard:"PC-9801",year:1991,maker:"リバーヒルソフト",price:770,genre:"RPG",s:0,x:0},
+{id:339,title:"ダークセラフィム",hard:"PC-9801",year:1995,maker:"呉ソフトウェア工房",price:770,genre:"RPG",s:0,x:0},
+{id:307,title:"斬II -陽炎の時代-",hard:"PC-9801",year:1991,maker:"エディア（日本テレネット）",price:770,genre:"シミュレーション",s:0,x:0},
+{id:272,title:"斬［ＺＡＮ］",hard:"PC-9801",year:1989,maker:"エディア（日本テレネット）",price:770,genre:"シミュレーション",s:0,x:0},
+{id:268,title:"デスブリンガー",hard:"PC-9801",year:1989,maker:"エディア（日本テレネット）",price:880,genre:"RPG",s:0,x:0},
+{id:108,title:"黄金の羅針盤",hard:"PC-9801",year:1990,maker:"リバーヒルソフト",price:440,genre:"アドベンチャー",s:0,x:0},
+{id:107,title:"DCコネクション",hard:"PC-9801",year:1990,maker:"リバーヒルソフト",price:440,genre:"アドベンチャー",s:0,x:0},
+{id:97,title:"レッサーメルン",hard:"PC-9801",year:1992,maker:"パンサーソフト",price:770,genre:"RPG",s:0,x:0},
+{id:9119626,title:"アドバンスド ロードモナーク",hard:"PC-9801 Switch",year:1991,maker:"日本ファルコム",price:980,genre:"シミュレーション",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000119626"},
+{id:9108304,title:"クリスタルチェイサー～天空の魔晶球～-R",hard:"PC-9801 Switch",year:2023,maker:"WOLF＜CC-R＞TEAM",price:980,genre:"アドベンチャー",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000108304"},
+{id:9096739,title:"シュヴァルツシルト 狂嵐の銀河",hard:"PC-9801 Switch",year:1988,maker:"工画堂スタジオ",price:980,genre:"シミュレーション",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000096739"},
+{id:9117178,title:"シュヴァルツシルトII 帝国ノ背信",hard:"PC-9801 Switch",year:1990,maker:"工画堂スタジオ",price:980,genre:"シミュレーション",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000117178"},
+{id:9099388,title:"ハイドライド3 S.V.",hard:"PC-9801 Switch",year:1989,maker:"T&E SOFT",price:980,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000099388"},
+{id:9126927,title:"ファーストクイーンIV",hard:"PC-9801 Switch",year:1994,maker:"呉ソフトウェア工房",price:980,genre:"シミュレーション",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000126927"},
+{id:9116859,title:"メルヘンヴェールII",hard:"PC-9801 Switch",year:1986,maker:"システムサコム",price:980,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000116859"},
+{id:9097212,title:"リバイバル ザナドゥ イージーバージョン",hard:"PC-9801 Switch",year:1995,maker:"日本ファルコム",price:980,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000097212"},
+{id:9106710,title:"リバイバル ザナドゥII",hard:"PC-9801 Switch",year:1995,maker:"日本ファルコム",price:980,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000106710"},
+{id:9096947,title:"ルーンワース 黒衣の貴公子",hard:"PC-9801 Switch",year:1990,maker:"T&E SOFT",price:980,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000096947"},
+{id:9109273,title:"ルーンワース2 時空の神戦",hard:"PC-9801 Switch",year:1991,maker:"T&E SOFT",price:980,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000109273"},
+{id:9100402,title:"ロードモナーク",hard:"PC-9801 Switch",year:1991,maker:"日本ファルコム",price:980,genre:"シミュレーション",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000100402"},
+{id:1996,title:"アースバウンド",hard:"PC-6001",year:1983,maker:"クリスタルソフト",price:0,genre:"アドベンチャー",s:0,x:0},
+{id:1839,title:"ワンダーハウス",hard:"PC-6001",year:1983,maker:"TFK・タスクフォーツ高知（販売）",price:0,genre:"アドベンチャー",s:0,x:0},
+{id:1739,title:"トリックボーイ",hard:"PC-6001",year:1984,maker:"T&E SOFT",price:550,genre:"テーブル",s:0,x:0},
+{id:1672,title:"聖なる剣",hard:"PC-6001",year:1983,maker:"クリスタルソフト",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:1659,title:"アースバウンド",hard:"PC-6001",year:1984,maker:"クリスタルソフト",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:1603,title:"EGGY",hard:"PC-6001",year:1985,maker:"ボーステック",price:0,genre:"アクションシューティング",s:0,x:0},
+{id:689,title:"AX-3　スロットポーカー",hard:"PC-6001",year:1982,maker:"-",price:550,genre:"テーブル",s:0,x:0},
+{id:684,title:"AX-4　ブラックホール",hard:"PC-6001",year:1982,maker:"-",price:550,genre:"アクション",s:0,x:0},
+{id:680,title:"AX-5　オリオン",hard:"PC-6001",year:1982,maker:"-",price:550,genre:"シューティング",s:0,x:0},
+{id:675,title:"AX-3　インターファイト",hard:"PC-6001",year:1982,maker:"-",price:550,genre:"アクション",s:0,x:0},
+{id:673,title:"AX-2　デュアル・エイリアン",hard:"PC-6001",year:1982,maker:"-",price:550,genre:"アクション",s:0,x:0},
+{id:672,title:"AX-1　デモンストレーション",hard:"PC-6001",year:1982,maker:"-",price:0,genre:"その他",s:0,x:0},
+{id:1975,title:"暗黒星雲",hard:"PC-6001mkII",year:1984,maker:"T&E SOFT",price:0,genre:"アドベンチャー",s:0,x:0},
+{id:1971,title:"リザード",hard:"PC-6001mkII",year:1984,maker:"クリスタルソフト",price:0,genre:"RPG",s:0,x:0},
+{id:1927,title:"ジェルダ",hard:"PC-6001mkII",year:1984,maker:"キャリーラボ",price:0,genre:"シューティング",s:0,x:0},
+{id:1873,title:"大脱走",hard:"PC-6001mkII",year:1985,maker:"キャリーラボ",price:0,genre:"アクション",s:0,x:0},
+{id:1822,title:"スターアーサー伝説III テラ4001",hard:"PC-6001mkII",year:1984,maker:"T&E SOFT",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:1795,title:"レッドゾーン",hard:"PC-6001mkII",year:1983,maker:"T&E SOFT",price:550,genre:"シューティング",s:0,x:0},
+{id:1716,title:"惑星メフィウス",hard:"PC-6001mkII",year:1983,maker:"T&E SOFT",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:1715,title:"飛車",hard:"PC-6001mkII",year:1985,maker:"キャリーラボ",price:0,genre:"テーブル",s:0,x:0},
+{id:1694,title:"ヴォルガード",hard:"PC-6001mkII",year:1985,maker:"dB-SOFT",price:770,genre:"シューティング",s:0,x:0},
+{id:1660,title:"はーりぃふぉっくす 雪の魔王編",hard:"PC-6001mkII",year:1985,maker:"マイクロキャビン",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:1656,title:"はーりぃふぉっくす",hard:"PC-6001mkII",year:1984,maker:"マイクロキャビン",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:1651,title:"アスピック",hard:"PC-6001mkII",year:1986,maker:"クリスタルソフト",price:550,genre:"RPG",s:0,x:0},
+{id:1649,title:"トリトーン",hard:"PC-6001mkII",year:1985,maker:"クリエイティブ・ブレイン",price:770,genre:"アクションRPG",s:0,x:0},
+{id:306,title:"アメリカントラック",hard:"PC-6001mkII",year:1985,maker:"エディア（日本テレネット）",price:770,genre:"アクション",s:0,x:0},
+{id:1791,title:"3Dゴルフシミュレーション スーパーバージョン",hard:"PC-6601",year:1985,maker:"T&E SOFT",price:0,genre:"スポーツ",s:0,x:0},
+{id:1633,title:"ハイドライド",hard:"PC-6601",year:1985,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1617,title:"3Dゴルフシミュレーション スーパーバージョン",hard:"PC-6601",year:1985,maker:"T&E SOFT",price:550,genre:"スポーツ",s:0,x:0},
+{id:1988,title:"ユーフォリー",hard:"X1",year:1987,maker:"システムサコム",price:0,genre:"アドベンチャー",s:0,x:0},
+{id:1844,title:"シツーカ",hard:"X1",year:1985,maker:"マイクロネット",price:770,genre:"シューティング",s:0,x:0},
+{id:1837,title:"ザナドゥ",hard:"X1",year:1985,maker:"日本ファルコム",price:770,genre:"アクションRPG",s:0,x:0},
+{id:1828,title:"太陽の神殿 -ASTEKA II-",hard:"X1",year:1986,maker:"日本ファルコム",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:1818,title:"ロマンシア",hard:"X1",year:1986,maker:"日本ファルコム",price:770,genre:"アクションRPG",s:0,x:0},
+{id:1815,title:"イース",hard:"X1",year:1987,maker:"日本ファルコム",price:770,genre:"アクションRPG",s:0,x:0},
+{id:1785,title:"ハイドライド 異次元バージョン",hard:"X1",year:1987,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1729,title:"トリトーン",hard:"X1",year:1985,maker:"クリエイティブ・ブレイン",price:770,genre:"アクションRPG",s:0,x:0},
+{id:1693,title:"ハイドライド",hard:"X1",year:1985,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1636,title:"スーパーレイドック ミッションストライカー",hard:"X1",year:1987,maker:"T&E SOFT",price:550,genre:"シューティング",s:0,x:0},
+{id:1389,title:"ファイナルゾーン",hard:"X1",year:1986,maker:"エディア（日本テレネット）",price:770,genre:"アクション",s:0,x:0},
+{id:1372,title:"RELICS",hard:"X1",year:1986,maker:"ボーステック",price:0,genre:"アクション",s:0,x:0},
+{id:1366,title:"覇邪の封印",hard:"X1",year:1986,maker:"工画堂スタジオ",price:770,genre:"RPG",s:0,x:0},
+{id:1319,title:"アスピックスペシャル",hard:"X1",year:1985,maker:"クリスタルソフト",price:550,genre:"RPG",s:0,x:0},
+{id:1213,title:"ALPHA",hard:"X1",year:1986,maker:"スクウェア・エニックス（旧スクウェア）",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:1198,title:"ソーサリアン 追加シナリオvol.3　ピラミッドソーサリアン",hard:"X1",year:1988,maker:"日本ファルコム",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1197,title:"ソーサリアン 追加シナリオvol.2 戦国ソーサリアン",hard:"X1",year:1988,maker:"日本ファルコム",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1196,title:"ソーサリアン 追加シナリオvol.1",hard:"X1",year:1988,maker:"日本ファルコム",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1195,title:"ソーサリアン ユーティリティーDISK",hard:"X1",year:1988,maker:"日本ファルコム",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1194,title:"ソーサリアン",hard:"X1",year:1988,maker:"日本ファルコム",price:770,genre:"アクションRPG",s:0,x:0},
+{id:441,title:"カーマイン",hard:"X1",year:1987,maker:"マイクロキャビン",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:436,title:"大戦略X1",hard:"X1",year:1986,maker:"システムソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:133,title:"夢幻の心臓II",hard:"X1",year:1986,maker:"クリスタルソフト",price:550,genre:"RPG",s:0,x:0},
+{id:118,title:"Manhattan Requiem",hard:"X1",year:1987,maker:"リバーヒルソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:59,title:"ハイドライド3",hard:"X1",year:1988,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:0},
+{id:48,title:"ハイドライド",hard:"X1",year:1985,maker:"T&E SOFT",price:330,genre:"アクションRPG",s:0,x:0},
+{id:2128,title:"アビス",hard:"FM-7",year:1984,maker:"ハミングバードソフト",price:0,genre:"アドベンチャー",s:0,x:0},
+{id:1990,title:"ザ・ナイトオブワンダーランド",hard:"FM-7",year:1983,maker:"ハミングバードソフト",price:0,genre:"アドベンチャー",s:0,x:0},
+{id:1924,title:"ハイドライド",hard:"FM-7",year:1985,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1835,title:"スターアーサー伝説 惑星メフィウス",hard:"FM-7",year:1983,maker:"T&E SOFT",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:1740,title:"バビロン",hard:"FM-7",year:1987,maker:"クリスタルソフト",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1681,title:"トップルジップ",hard:"FM-7",year:1987,maker:"ボーステック",price:0,genre:"アクション",s:0,x:0},
+{id:1666,title:"ジェルダ",hard:"FM-7",year:1984,maker:"キャリーラボ",price:0,genre:"シューティング",s:0,x:0},
+{id:1653,title:"超戦士ザイダー",hard:"FM-7",year:1986,maker:"コスモスコンピューター",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1637,title:"夢幻の心臓II",hard:"FM-7",year:1986,maker:"クリスタルソフト",price:550,genre:"RPG",s:0,x:0},
+{id:1634,title:"テグザー",hard:"FM-7",year:1985,maker:"ゲームアーツ",price:770,genre:"アクションシューティング",s:0,x:0},
+{id:1609,title:"メルヘンヴェール",hard:"FM-7",year:1987,maker:"システムサコム",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1531,title:"THE PALMS",hard:"FM-7",year:1983,maker:"ハミングバードソフト",price:0,genre:"アドベンチャー",s:0,x:0},
+{id:1309,title:"ハイドライドII",hard:"FM-7",year:1985,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1286,title:"A列車で行こう",hard:"FM-7",year:1985,maker:"アートディンク",price:770,genre:"シミュレーション",s:0,x:0},
+{id:970,title:"RELICS",hard:"FM-7",year:1986,maker:"ボーステック",price:0,genre:"アクション",s:0,x:0},
+{id:551,title:"電脳水滸伝",hard:"FM-7",year:1987,maker:"HOT-B",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:532,title:"ザナドゥ",hard:"FM-7",year:1986,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:0},
+{id:495,title:"テラ4001",hard:"FM-7",year:1984,maker:"T&E SOFT",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:494,title:"暗黒星雲",hard:"FM-7",year:1983,maker:"T&E SOFT",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:481,title:"覇邪の封印",hard:"FM-7",year:1986,maker:"工画堂スタジオ",price:770,genre:"RPG",s:0,x:0},
+{id:480,title:"KISS OF MURDER -殺意の接吻-",hard:"FM-7",year:1988,maker:"リバーヒルソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:475,title:"Manhattan Requiem",hard:"FM-7",year:1987,maker:"リバーヒルソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:453,title:"ジェルダ2",hard:"FM-7",year:1984,maker:"キャリーラボ",price:770,genre:"シューティング",s:0,x:0},
+{id:450,title:"ジェルダ",hard:"FM-7",year:1984,maker:"キャリーラボ",price:770,genre:"シューティング",s:0,x:0},
+{id:201,title:"HOTDOG",hard:"FM-7",year:1986,maker:"ボーステック",price:0,genre:"アクション",s:0,x:0},
+{id:180,title:"ヴォルガード",hard:"FM-7",year:1984,maker:"dB-SOFT",price:770,genre:"シューティング",s:0,x:0},
+{id:38,title:"大戦略ＦＭ",hard:"FM-7",year:1987,maker:"システムソフト",price:880,genre:"シミュレーション",s:0,x:0},
+{id:1514,title:"DIRES -giger・loop-",hard:"FM77AV",year:1987,maker:"ボーステック",price:0,genre:"アクション",s:0,x:0},
+{id:1191,title:"イースII",hard:"FM77AV",year:1988,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:0},
+{id:1190,title:"イース",hard:"FM77AV",year:1987,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:0},
+{id:274,title:"ハウメニロボット",hard:"FM77AV",year:1988,maker:"アートディンク",price:880,genre:"パズル",s:0,x:0},
+{id:258,title:"ＬＵＸＳＯＲ",hard:"FM77AV",year:1987,maker:"エディア（日本テレネット）",price:770,genre:"シューティング",s:0,x:0},
+{id:196,title:"ファイアボール",hard:"FM77AV",year:1987,maker:"ハミングバードソフト",price:770,genre:"テーブル",s:0,x:0},
+{id:187,title:"うっでぃぽこ",hard:"FM77AV",year:1987,maker:"dB-SOFT",price:770,genre:"アクション",s:0,x:0},
+{id:125,title:"シルフィード",hard:"FM77AV",year:1988,maker:"ゲームアーツ",price:880,genre:"シューティング",s:0,x:0},
+{id:114,title:"デスフォース",hard:"FM77AV",year:1987,maker:"リバーヒルソフト",price:880,genre:"アクションRPG",s:0,x:0},
+{id:113,title:"琥珀色の遺言",hard:"FM77AV",year:1988,maker:"リバーヒルソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:45,title:"レイドック",hard:"FM77AV",year:1986,maker:"T&E SOFT",price:550,genre:"シューティング",s:0,x:0},
+{id:2193,title:"ルーンワース 黒衣の貴公子",hard:"X68000",year:1990,maker:"T&E SOFT",price:0,genre:"アクションRPG",s:0,x:0},
+{id:1980,title:"ハイドライド3SV",hard:"X68000",year:1989,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1825,title:"ロードス島戦記 灰色の魔女",hard:"X68000",year:1991,maker:"ハミングバードソフト",price:770,genre:"RPG",s:0,x:0},
+{id:1823,title:"グラナダ",hard:"X68000",year:1990,maker:"エディア（日本テレネット）",price:880,genre:"シューティング",s:0,x:0},
+{id:1810,title:"コットン",hard:"X68000",year:1993,maker:"サクセス",price:770,genre:"シューティング",s:0,x:0},
+{id:1802,title:"キーパー",hard:"X68000",year:1993,maker:"サクセス",price:770,genre:"パズル",s:0,x:0},
+{id:1779,title:"幻獣鬼 アンデッドライン",hard:"X68000",year:1990,maker:"T&E SOFT",price:550,genre:"アクションシューティング",s:0,x:0},
+{id:1775,title:"ライトニングバッカス",hard:"X68000",year:1989,maker:"メサイヤ（extreme）",price:770,genre:"シミュレーション",s:0,x:0},
+{id:1763,title:"ヒストリー オブ エルスリード",hard:"X68000",year:1989,maker:"メサイヤ（extreme）",price:770,genre:"シミュレーション",s:0,x:0},
+{id:1752,title:"デスブリンガー",hard:"X68000",year:1989,maker:"エディア（日本テレネット）",price:880,genre:"RPG",s:0,x:0},
+{id:1612,title:"オルテウスII",hard:"X68000",year:1991,maker:"ウィンキーソフト",price:0,genre:"シューティング",s:0,x:0},
+{id:1483,title:"サブナック",hard:"X68000",year:1991,maker:"工画堂スタジオ",price:770,genre:"パズル",s:0,x:0},
+{id:1401,title:"ファーストクイーンII 砂漠の女王",hard:"X68000",year:1990,maker:"呉ソフトウェア工房",price:770,genre:"シミュレーションRPG",s:0,x:0},
+{id:1371,title:"殺人倶楽部DX",hard:"X68000",year:1988,maker:"リバーヒルソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:1348,title:"インペリアルフォース",hard:"X68000",year:1991,maker:"システムソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:1304,title:"ウォーニング TYPE68",hard:"X68000",year:1988,maker:"コスモスコンピューター",price:770,genre:"シミュレーションRPG",s:0,x:0},
+{id:1290,title:"黄金の羅針盤 翔洋丸桑港航路殺人事件",hard:"X68000",year:1990,maker:"リバーヒルソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:1231,title:"琥珀色の遺言",hard:"X68000",year:1988,maker:"リバーヒルソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:1225,title:"ミッドガルツゴールド68K",hard:"X68000",year:1989,maker:"エディア（日本テレネット）",price:770,genre:"シューティング",s:0,x:0},
+{id:1210,title:"超人",hard:"X68000",year:1991,maker:"エーエムファクトリー",price:770,genre:"アクション",s:0,x:0},
+{id:1160,title:"たんば",hard:"X68000",year:1988,maker:"マイクロネット",price:770,genre:"テーブル",s:0,x:0},
+{id:1157,title:"ラプラスの魔",hard:"X68000",year:1990,maker:"ハミングバードソフト",price:550,genre:"RPG",s:0,x:0},
+{id:1139,title:"A列車で行こうII",hard:"X68000",year:1988,maker:"アートディンク",price:770,genre:"シミュレーション",s:0,x:0},
+{id:1132,title:"SUPER大戦略68K",hard:"X68000",year:1988,maker:"システムソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:1112,title:"アークスオデッセイ",hard:"X68000",year:1991,maker:"エディア（日本テレネット）",price:770,genre:"アクションRPG",s:0,x:0},
+{id:1102,title:"JOSHUA",hard:"X68000",year:1992,maker:"パンサーソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:1065,title:"サバッシュ",hard:"X68000",year:1988,maker:"ポプコムソフト",price:770,genre:"RPG",s:0,x:0},
+{id:1060,title:"Knight Arms THE HYBLID FRAMER",hard:"X68000",year:1989,maker:"アルシスソフトウェア",price:770,genre:"シューティング",s:0,x:0},
+{id:989,title:"SOL-FEACE",hard:"X68000",year:1990,maker:"エディア（日本テレネット）",price:770,genre:"シューティング",s:0,x:0},
+{id:982,title:"夢幻戦士ヴァリスII",hard:"X68000",year:1989,maker:"エディア（日本テレネット）",price:770,genre:"アクション",s:0,x:0},
+{id:969,title:"スタークルーザー",hard:"X68000",year:1989,maker:"アルシスソフトウェア",price:770,genre:"アクションRPG",s:0,x:0},
+{id:867,title:"スタートレーダー",hard:"X68000",year:1991,maker:"日本ファルコム",price:770,genre:"シューティング",s:0,x:0},
+{id:855,title:"ワンダラーズ フロム イース",hard:"X68000",year:1990,maker:"日本ファルコム",price:770,genre:"アクションRPG",s:0,x:0},
+{id:801,title:"RELICS",hard:"X68000",year:1986,maker:"ボーステック",price:550,genre:"アクション",s:0,x:0},
+{id:648,title:"斬 陽炎の時代",hard:"X68000",year:1989,maker:"エディア（日本テレネット）",price:770,genre:"シミュレーション",s:0,x:0},
+{id:547,title:"ヴェルスナーグ戦乱",hard:"X68000",year:1993,maker:"ファミリーソフト",price:770,genre:"RPG",s:0,x:0},
+{id:542,title:"スクウェア・リゾート〜ハイパー戦車戦〜",hard:"X68000",year:1992,maker:"ファミリーソフト",price:770,genre:"アクション",s:0,x:0},
+{id:518,title:"キャンペーン版大戦略II",hard:"X68000",year:1991,maker:"システムソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:517,title:"ブルトン・レイ",hard:"X68000",year:1990,maker:"システムソフト",price:770,genre:"RPG",s:0,x:0},
+{id:515,title:"ライトニングバッカス",hard:"X68000",year:1989,maker:"メサイヤ（extreme）",price:440,genre:"シミュレーション",s:0,x:0},
+{id:514,title:"AIR COMBAT 遊撃王II",hard:"X68000",year:1989,maker:"システムソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:486,title:"ハイドライド３SV",hard:"X68000",year:1990,maker:"T&E SOFT",price:770,genre:"アクションRPG",s:0,x:0},
+{id:464,title:"マスターオブモンスターズII",hard:"X68000",year:1992,maker:"システムソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:458,title:"ホテルウォーズ",hard:"X68000",year:1989,maker:"ボーステック",price:770,genre:"シミュレーション",s:0,x:0},
+{id:383,title:"天下統一",hard:"X68000",year:1989,maker:"システムソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:376,title:"KISS OF MURDER -殺意の接吻-",hard:"X68000",year:1987,maker:"リバーヒルソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:365,title:"ソフトでハードな物語Ⅱ",hard:"X68000",year:1989,maker:"システムサコム",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:364,title:"Xak",hard:"X68000",year:1990,maker:"マイクロキャビン",price:770,genre:"アクションRPG",s:0,x:0},
+{id:360,title:"Manhattan Requiem",hard:"X68000",year:1987,maker:"リバーヒルソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:352,title:"ソフトでハードな物語",hard:"X68000",year:1988,maker:"システムサコム",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:331,title:"FZ戦記アクシス",hard:"X68000",year:1990,maker:"エディア（日本テレネット）",price:770,genre:"アクション",s:0,x:0},
+{id:325,title:"闇の血族　−完結編−",hard:"X68000",year:1991,maker:"システムサコム",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:314,title:"闇の血族",hard:"X68000",year:1990,maker:"システムサコム",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:312,title:"クウ ツー",hard:"X68000",year:1993,maker:"パンサーソフト",price:770,genre:"シューティング",s:0,x:0},
+{id:310,title:"ラグーン",hard:"X68000",year:1990,maker:"ZOOM",price:770,genre:"アクションRPG",s:0,x:0},
+{id:308,title:"GENOCIDE2",hard:"X68000",year:1991,maker:"ZOOM",price:880,genre:"アクション",s:0,x:0},
+{id:305,title:"THE MAN I LOVE",hard:"X68000",year:1989,maker:"シンキングラビット",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:291,title:"マッドストーカー",hard:"X68000",year:1994,maker:"ファミリーソフト",price:880,genre:"アクション",s:0,x:0},
+{id:290,title:"あすか１２０％　BURNING Fest",hard:"X68000",year:1994,maker:"ファミリーソフト",price:990,genre:"アクション",s:0,x:0},
+{id:284,title:"ファランクス",hard:"X68000",year:1991,maker:"ZOOM",price:770,genre:"シューティング",s:0,x:0},
+{id:283,title:"GENOCIDE",hard:"X68000",year:1989,maker:"ZOOM",price:770,genre:"アクション",s:0,x:0},
+{id:282,title:"GENOCIDE（体験版）",hard:"X68000",year:1989,maker:"ZOOM",price:0,genre:"アクション",s:0,x:0},
+{id:170,title:"カサブランカに愛を",hard:"X68000",year:1988,maker:"シンキングラビット",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:169,title:"道化師殺人事件",hard:"X68000",year:1988,maker:"シンキングラビット",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:164,title:"メタルサイト",hard:"X68000",year:1989,maker:"システムサコム",price:880,genre:"シューティング",s:0,x:0},
+{id:2028,title:"ハイドライド",hard:"MSX",year:1985,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:1},
+{id:1995,title:"未来",hard:"MSX",year:1987,maker:"クリエイティブ・ブレイン",price:770,genre:"アクションRPG",s:0,x:0},
+{id:1986,title:"クレージーブレット",hard:"MSX",year:1983,maker:"MSX Licensing Corporation",price:770,genre:"シューティング",s:0,x:0},
+{id:1983,title:"MOLE",hard:"MSX",year:1983,maker:"MSX Licensing Corporation",price:770,genre:"アクション",s:0,x:0},
+{id:1981,title:"3Dテニス",hard:"MSX",year:1983,maker:"MSX Licensing Corporation",price:770,genre:"スポーツ",s:0,x:0},
+{id:1977,title:"アスレチックボール",hard:"MSX",year:1984,maker:"MSX Licensing Corporation",price:770,genre:"アクション",s:0,x:0},
+{id:1973,title:"MSXダービー",hard:"MSX",year:1983,maker:"MSX Licensing Corporation",price:770,genre:"テーブル",s:0,x:0},
+{id:1967,title:"C-SO",hard:"MSX",year:1985,maker:"コンパイル",price:0,genre:"アクション",s:0,x:1},
+{id:1966,title:"超戦士ザイダー・バトルオブペガス",hard:"MSX",year:1986,maker:"コスモスコンピューター",price:0,genre:"アクション",s:0,x:0},
+{id:1964,title:"ブーメラン",hard:"MSX",year:1984,maker:"MSX Licensing Corporation",price:770,genre:"アクション",s:0,x:0},
+{id:1962,title:"トリックボーイ",hard:"MSX",year:1984,maker:"T&E SOFT",price:0,genre:"テーブル",s:0,x:0},
+{id:1943,title:"J.P.ウィンクル",hard:"MSX",year:1986,maker:"MSX Licensing Corporation",price:770,genre:"アクション",s:0,x:0},
+{id:1938,title:"スコープオン",hard:"MSX",year:1984,maker:"MSX Licensing Corporation",price:770,genre:"シューティング",s:0,x:0},
+{id:1932,title:"ガーディック",hard:"MSX",year:1986,maker:"コンパイル",price:0,genre:"シューティング",s:0,x:1},
+{id:1925,title:"ペアーズ",hard:"MSX",year:1983,maker:"MSX Licensing Corporation",price:770,genre:"アクション",s:0,x:0},
+{id:1919,title:"イリーガス EpisodeIV",hard:"MSX",year:1983,maker:"MSX Licensing Corporation",price:770,genre:"アクション",s:0,x:0},
+{id:1914,title:"ぺんぎんくんWARS",hard:"MSX",year:1985,maker:"MSX Licensing Corporation",price:770,genre:"アクション",s:0,x:0},
+{id:1902,title:"クルセーダー",hard:"MSX",year:1985,maker:"コンパイル",price:0,genre:"アクション",s:0,x:0},
+{id:1900,title:"テセウス",hard:"MSX",year:1984,maker:"MSX Licensing Corporation",price:770,genre:"アクション",s:0,x:0},
+{id:1831,title:"ハイドライドII",hard:"MSX",year:1986,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:1},
+{id:1826,title:"ガルケーブ",hard:"MSX",year:1986,maker:"コンパイル",price:0,genre:"シューティング",s:0,x:1},
+{id:1821,title:"ディーヴァ STORY4 アスラの血流",hard:"MSX",year:1987,maker:"T&E SOFT",price:0,genre:"シミュレーション",s:0,x:0},
+{id:1760,title:"ピラミッド・ワープ",hard:"MSX",year:1983,maker:"T&E SOFT",price:0,genre:"アクション",s:0,x:1},
+{id:1749,title:"カレイジアスペルセウス",hard:"MSX",year:1985,maker:"コスモスコンピューター",price:0,genre:"アクションRPG",s:0,x:0},
+{id:1741,title:"モリコ脅迫事件",hard:"MSX",year:1985,maker:"スタジオＷＩＮＧ",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:1726,title:"バトルシップクラプトン2",hard:"MSX",year:1984,maker:"T&E SOFT",price:0,genre:"シューティング",s:0,x:0},
+{id:1718,title:"白と黒の伝説 アスカ編",hard:"MSX",year:1987,maker:"スタジオＷＩＮＧ",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:1707,title:"白と黒の伝説 輪廻転生編",hard:"MSX",year:1986,maker:"スタジオＷＩＮＧ",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:1683,title:"トリトーン",hard:"MSX",year:1986,maker:"クリエイティブ・ブレイン",price:770,genre:"アクションRPG",s:0,x:1},
+{id:1654,title:"BEE & FLOWER",hard:"MSX",year:1983,maker:"コンパイル",price:0,genre:"アクション",s:0,x:0},
+{id:1650,title:"アクアポリスSOS",hard:"MSX",year:1983,maker:"コンパイル",price:0,genre:"シューティング",s:0,x:1},
+{id:1630,title:"メルヘンヴェール",hard:"MSX",year:1987,maker:"システムサコム",price:0,genre:"アクションRPG",s:0,x:0},
+{id:1620,title:"SF特攻警備隊ダイナマイト轟轟(冒険編)",hard:"MSX",year:2021,maker:"D4エンタープライズ / るつぼゲームワークス",price:0,genre:"シューティング",s:0,x:0},
+{id:1619,title:"SF特攻警備隊ダイナマイト轟轟(対決編)",hard:"MSX",year:2021,maker:"D4エンタープライズ / るつぼゲームワークス",price:1485,genre:"シューティング",s:0,x:0},
+{id:1608,title:"大脱走",hard:"MSX",year:1985,maker:"キャリーラボ",price:0,genre:"アクション",s:0,x:0},
+{id:1593,title:"スーパーレイドック ミッションストライカー",hard:"MSX",year:1987,maker:"T&E SOFT",price:0,genre:"シューティング",s:0,x:1},
+{id:1592,title:"アラモ",hard:"MSX",year:1986,maker:"クリエイティブ・ブレイン",price:770,genre:"アクションRPG",s:0,x:1},
+{id:1585,title:"デビルズヘブン",hard:"MSX",year:1983,maker:"コンパイル",price:0,genre:"シューティング",s:0,x:0},
+{id:1584,title:"ボルフェスと5人の悪魔",hard:"MSX",year:1987,maker:"クリスタルソフト",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1581,title:"メガロポリスSOS",hard:"MSX",year:1983,maker:"コンパイル",price:0,genre:"シューティング",s:0,x:0},
+{id:1572,title:"ファイナルジャスティス",hard:"MSX",year:1985,maker:"コンパイル",price:0,genre:"シューティング",s:0,x:0},
+{id:1559,title:"テグザー",hard:"MSX",year:1986,maker:"ゲームアーツ",price:770,genre:"アクションシューティング",s:0,x:0},
+{id:1553,title:"ゼクサス リミテッド",hard:"MSX",year:1985,maker:"dB-SOFT",price:770,genre:"シューティング",s:0,x:0},
+{id:1532,title:"ゼクサス光速2000光年",hard:"MSX",year:1984,maker:"dB-SOFT",price:660,genre:"シューティング",s:0,x:0},
+{id:1525,title:"合体ヴォルガード",hard:"MSX",year:1984,maker:"dB-SOFT",price:770,genre:"シューティング",s:0,x:0},
+{id:1471,title:"ロマンシア",hard:"MSX",year:1986,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:0},
+{id:1446,title:"ディープダンジョンII　勇士の紋章",hard:"MSX",year:1988,maker:"ハミングバードソフト",price:0,genre:"RPG",s:0,x:0},
+{id:1410,title:"どみのん",hard:"MSX",year:2017,maker:"コンパイル〇",price:1100,genre:"パズル",s:0,x:0},
+{id:1382,title:"魔王ゴルベリアス",hard:"MSX",year:1987,maker:"コンパイル",price:0,genre:"アクションRPG",s:0,x:0},
+{id:1377,title:"ディープダンジョン",hard:"MSX",year:1988,maker:"ハミングバードソフト",price:0,genre:"RPG",s:0,x:1},
+{id:1356,title:"ガーディック",hard:"MSX",year:1986,maker:"コンパイル",price:550,genre:"シューティング",s:0,x:0},
+{id:1330,title:"シャロム 魔城伝説III 完結編",hard:"MSX",year:1987,maker:"KONAMI",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:1293,title:"ぼうけんろまん",hard:"MSX",year:1986,maker:"システムソフト",price:770,genre:"アクション",s:0,x:0},
+{id:1287,title:"アメリカントラック",hard:"MSX",year:1985,maker:"エディア（日本テレネット）",price:660,genre:"アクション",s:0,x:0},
+{id:1285,title:"沙羅曼蛇",hard:"MSX",year:1987,maker:"KONAMI",price:550,genre:"シューティング",s:0,x:0},
+{id:1280,title:"ゴーファーの野望・EPISODE II",hard:"MSX",year:1989,maker:"KONAMI",price:550,genre:"シューティング",s:0,x:0},
+{id:1275,title:"魔城伝説II ガリウスの迷宮",hard:"MSX",year:1987,maker:"KONAMI",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1248,title:"ハイパースポーツ2",hard:"MSX",year:1984,maker:"KONAMI",price:550,genre:"スポーツ",s:0,x:0},
+{id:1244,title:"グラディウス2",hard:"MSX",year:1987,maker:"KONAMI",price:550,genre:"シューティング",s:0,x:0},
+{id:1243,title:"マジカルツリー",hard:"MSX",year:null,maker:"KONAMI",price:550,genre:"アクション",s:0,x:0},
+{id:1237,title:"スカイジャガー",hard:"MSX",year:null,maker:"KONAMI",price:550,genre:"シューティング",s:0,x:0},
+{id:1236,title:"コナミのサッカー",hard:"MSX",year:1985,maker:"KONAMI",price:550,genre:"スポーツ",s:0,x:0},
+{id:1230,title:"ハッスルチューミー",hard:"MSX",year:1984,maker:"コンパイル",price:0,genre:"アクション",s:0,x:0},
+{id:1229,title:"イーガー皇帝の逆襲 イー・アル・カンフーII",hard:"MSX",year:1985,maker:"KONAMI",price:550,genre:"アクション",s:0,x:0},
+{id:1228,title:"けっきょく南極大冒険",hard:"MSX",year:1983,maker:"KONAMI",price:550,genre:"アクション",s:0,x:0},
+{id:1221,title:"イー・アル・カンフー",hard:"MSX",year:1985,maker:"KONAMI",price:550,genre:"アクション",s:0,x:0},
+{id:1193,title:"ツインビー",hard:"MSX",year:1986,maker:"KONAMI",price:550,genre:"シューティング",s:0,x:0},
+{id:1183,title:"魔城伝説",hard:"MSX",year:1986,maker:"KONAMI",price:550,genre:"アクション",s:0,x:0},
+{id:1159,title:"パロディウス",hard:"MSX",year:1988,maker:"KONAMI",price:550,genre:"シューティング",s:0,x:0},
+{id:1158,title:"夢大陸アドベンチャー",hard:"MSX",year:1986,maker:"KONAMI",price:550,genre:"アクション",s:0,x:0},
+{id:1084,title:"ドラゴンスレイヤーIV ドラスレファミリー",hard:"MSX",year:1987,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:0},
+{id:1079,title:"ザナドゥ",hard:"MSX",year:1987,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:1},
+{id:1002,title:"ザナック",hard:"MSX",year:1986,maker:"コンパイル",price:0,genre:"シューティング",s:0,x:1},
+{id:996,title:"スペランカー",hard:"MSX",year:1986,maker:"Tozai Games",price:770,genre:"アクション",s:0,x:0},
+{id:904,title:"RELICS",hard:"MSX",year:1986,maker:"ボーステック",price:0,genre:"アクション",s:0,x:0},
+{id:899,title:"アンティ",hard:"MSX",year:1984,maker:"ボーステック",price:0,genre:"アクション",s:0,x:0},
+{id:894,title:"トップルジップ",hard:"MSX",year:1986,maker:"ボーステック",price:0,genre:"アクション",s:0,x:0},
+{id:877,title:"妖怪探偵ちまちま",hard:"MSX",year:1985,maker:"ボーステック",price:0,genre:"アクション",s:0,x:0},
+{id:810,title:"覇邪の封印",hard:"MSX",year:1987,maker:"工画堂スタジオ",price:880,genre:"RPG",s:0,x:0},
+{id:791,title:"はーりぃふぉっくす MSXスペシャル",hard:"MSX",year:1986,maker:"マイクロキャビン",price:880,genre:"RPG",s:0,x:0},
+{id:790,title:"EGGY",hard:"MSX",year:1985,maker:"ボーステック",price:0,genre:"アクション",s:0,x:0},
+{id:601,title:"惑星メフィウス＋バトルシップクラプトン2",hard:"MSX",year:null,maker:"T&E SOFT",price:1100,genre:"アドベンチャー",s:0,x:0},
+{id:598,title:"コンパイルシューティングコレクション",hard:"MSX",year:null,maker:"コンパイル",price:1100,genre:"シューティング",s:0,x:0},
+{id:592,title:"ＤＳコレクション７",hard:"MSX",year:null,maker:"コンパイル",price:880,genre:"その他",s:0,x:0},
+{id:512,title:"サイキックウォー",hard:"MSX",year:1987,maker:"工画堂スタジオ",price:770,genre:"RPG",s:0,x:0},
+{id:478,title:"ロボクラッシュ",hard:"MSX",year:1990,maker:"システムソフト",price:880,genre:"シミュレーション",s:0,x:0},
+{id:472,title:"フラッピーリミテッド‘85",hard:"MSX",year:1985,maker:"dB-SOFT",price:770,genre:"パズル",s:0,x:0},
+{id:435,title:"アナザ",hard:"MSX",year:1987,maker:"HOT-B",price:770,genre:"シューティング",s:0,x:0},
+{id:354,title:"ファイナルゾーン",hard:"MSX",year:1986,maker:"エディア（日本テレネット）",price:770,genre:"アクション",s:0,x:0},
+{id:351,title:"クロスブレイム",hard:"MSX",year:1986,maker:"dB-SOFT",price:770,genre:"アクションRPG",s:0,x:0},
+{id:261,title:"アルバトロス",hard:"MSX",year:1986,maker:"エディア（日本テレネット）",price:660,genre:"その他",s:0,x:0},
+{id:246,title:"夢幻戦士ヴァリス",hard:"MSX",year:1986,maker:"エディア（日本テレネット）",price:660,genre:"アクション",s:0,x:0},
+{id:238,title:"PICOPICO",hard:"MSX",year:1983,maker:"マイクロキャビン",price:660,genre:"アクション",s:0,x:0},
+{id:181,title:"らぷてっく2",hard:"MSX",year:1986,maker:"dB-SOFT",price:880,genre:"パズル",s:0,x:0},
+{id:174,title:"白と黒の伝説 〜百鬼編〜（ゲームのみ）",hard:"MSX",year:1985,maker:"スタジオＷＩＮＧ",price:660,genre:"アドベンチャー",s:0,x:0},
+{id:172,title:"白と黒の伝説 〜百鬼編〜（ゲームと音楽データ）",hard:"MSX",year:1985,maker:"スタジオＷＩＮＧ",price:660,genre:"アドベンチャー",s:0,x:0},
+{id:65,title:"ハイドライド3",hard:"MSX",year:1987,maker:"T&E SOFT",price:0,genre:"アクションRPG",s:0,x:0},
+{id:65,title:"ハイドライド3",hard:"MSX",year:1987,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:0},
+{id:64,title:"惑星メフィウス",hard:"MSX",year:1985,maker:"T&E SOFT",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:9088283,title:"アクアポリスSOS",hard:"MSX Switch",year:1983,maker:"コンパイル",price:550,genre:"シューティング",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000088283"},
+{id:9099870,title:"アラモ",hard:"MSX Switch",year:1986,maker:"クリエイティブ・ブレイン",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000099870"},
+{id:9087604,title:"ガーディック",hard:"MSX Switch",year:1986,maker:"コンパイル",price:880,genre:"シューティング",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000087604"},
+{id:9094879,title:"ガルケーブ",hard:"MSX Switch",year:1986,maker:"コンパイル",price:880,genre:"シューティング",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000094879"},
+{id:9084230,title:"ザナック",hard:"MSX Switch",year:1986,maker:"コンパイル",price:880,genre:"シューティング",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000084230"},
+{id:9093166,title:"ザナドゥ",hard:"MSX Switch",year:1987,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000093166"},
+{id:9119408,title:"シーソー",hard:"MSX Switch",year:1985,maker:"コンパイル",price:770,genre:"アクション",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000119408"},
+{id:9109865,title:"スーパーレイドック ミッションストライカー",hard:"MSX Switch",year:1987,maker:"T&E SOFT",price:880,genre:"シューティング",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000109865"},
+{id:9120992,title:"ディープダンジョン 魔洞戦記",hard:"MSX Switch",year:1988,maker:"ハミングバードソフト",price:880,genre:"RPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000120992"},
+{id:9097600,title:"トリトーン",hard:"MSX Switch",year:1986,maker:"クリエイティブ・ブレイン",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000097600"},
+{id:9083748,title:"ハイドライド",hard:"MSX Switch",year:1985,maker:"T&E SOFT",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000083748"},
+{id:9096129,title:"ハイドライドII",hard:"MSX Switch",year:1986,maker:"T&E SOFT",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000096129"},
+{id:9095095,title:"ピラミッド・ワープ",hard:"MSX Switch",year:1983,maker:"T&E SOFT",price:770,genre:"アクション",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000095095"},
+{id:2160,title:"幽霊君",hard:"MSX2",year:1988,maker:"システムサコム",price:0,genre:"アクション",s:0,x:1},
+{id:2095,title:"ファイアボール",hard:"MSX2",year:1988,maker:"ハミングバードソフト",price:550,genre:"テーブル",s:0,x:0},
+{id:2062,title:"ゴルビーのパイプライン大作戦",hard:"MSX2",year:1991,maker:"コンパイル",price:550,genre:"パズル",s:0,x:0},
+{id:1994,title:"りっくとみっくの大冒険",hard:"MSX2",year:1987,maker:"ハミングバードソフト",price:0,genre:"アクション",s:0,x:0},
+{id:1989,title:"トップルジップ",hard:"MSX2",year:1987,maker:"ボーステック",price:550,genre:"アクション",s:0,x:0},
+{id:1972,title:"メルヘンヴェール",hard:"MSX2",year:1987,maker:"システムサコム",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1968,title:"ルーンワース 黒衣の貴公子",hard:"MSX2",year:1989,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1934,title:"日曜日に宇宙人が・・・？",hard:"MSX2",year:1986,maker:"スタジオＷＩＮＧ",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:1928,title:"サイオブレード",hard:"MSX2",year:1988,maker:"T&E SOFT",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:1921,title:"あかんべドラゴン",hard:"MSX2",year:1988,maker:"ウィンキーソフト",price:0,genre:"シミュレーション",s:0,x:0},
+{id:1910,title:"ぷよぷよ恋物語",hard:"MSX2",year:1991,maker:"コンパイル",price:880,genre:"その他",s:0,x:0},
+{id:1903,title:"フリートコマンダーII 黄昏の海域",hard:"MSX2",year:1990,maker:"MSX Licensing Corporation",price:770,genre:"シミュレーション",s:0,x:0},
+{id:1899,title:"魔導物語1-2-3 PRV 魔導物語音頭・M.ジャクソンもびっくり",hard:"MSX2",year:1990,maker:"コンパイル",price:880,genre:"その他",s:0,x:0},
+{id:1896,title:"B.G.V オルゴールキッズ",hard:"MSX2",year:1991,maker:"コンパイル",price:0,genre:"その他",s:0,x:0},
+{id:1889,title:"ワンダーランド OF CARBUNCLE",hard:"MSX2",year:1991,maker:"コンパイル",price:880,genre:"シューティング",s:0,x:1},
+{id:1885,title:"ケロ助の冬じたく",hard:"MSX2",year:1991,maker:"コンパイル",price:0,genre:"アクション",s:0,x:0},
+{id:1879,title:"チューリング",hard:"MSX2",year:1990,maker:"コンパイル",price:0,genre:"パズル",s:0,x:0},
+{id:1876,title:"ぷよぷよ",hard:"MSX2",year:1991,maker:"コンパイル",price:880,genre:"パズル",s:0,x:1},
+{id:1868,title:"B.G.V 妖気な夜",hard:"MSX2",year:1991,maker:"コンパイル",price:0,genre:"その他",s:0,x:0},
+{id:1856,title:"B.G.V クリスマス",hard:"MSX2",year:1988,maker:"コンパイル",price:0,genre:"その他",s:0,x:0},
+{id:1848,title:"かーばんくるぴ",hard:"MSX2",year:1991,maker:"コンパイル",price:880,genre:"パズル",s:0,x:1},
+{id:1846,title:"魔導物語１－２－３",hard:"MSX2",year:1990,maker:"コンパイル",price:2200,genre:"RPG",s:0,x:1},
+{id:1843,title:"すてねこものがたり",hard:"MSX2",year:1990,maker:"コンパイル",price:0,genre:"その他",s:0,x:0},
+{id:1840,title:"ディーヴァ STORY5 ソーマの杯",hard:"MSX2",year:1987,maker:"T&E SOFT",price:550,genre:"シミュレーション",s:0,x:0},
+{id:1814,title:"ロードス島戦記 灰色の魔女",hard:"MSX2",year:1989,maker:"ハミングバードソフト",price:880,genre:"RPG",s:0,x:0},
+{id:1804,title:"ドラゴンクイズ",hard:"MSX2",year:1991,maker:"コンパイル",price:0,genre:"クイズ",s:0,x:0},
+{id:1800,title:"リターンオブジェルダ",hard:"MSX2",year:1987,maker:"キャリーラボ",price:0,genre:"シューティング",s:0,x:0},
+{id:1796,title:"未来",hard:"MSX2",year:1987,maker:"クリエイティブ・ブレイン",price:770,genre:"アクションRPG",s:0,x:1},
+{id:1783,title:"レイドック",hard:"MSX2",year:1986,maker:"T&E SOFT",price:0,genre:"シューティング",s:0,x:0},
+{id:1751,title:"波動の標的",hard:"MSX2",year:1988,maker:"スタジオＷＩＮＧ",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:1738,title:"あーぱーみゃあどっく",hard:"MSX2",year:1989,maker:"T&E SOFT",price:0,genre:"シューティング",s:0,x:0},
+{id:1730,title:"魔宮殿",hard:"MSX2",year:1989,maker:"スタジオＷＩＮＧ",price:770,genre:"パズル",s:0,x:0},
+{id:1722,title:"アグニの石",hard:"MSX2",year:1989,maker:"ハミングバードソフト",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:1705,title:"ランダーの冒険III 闇に魅せられた魔術師",hard:"MSX2",year:1990,maker:"コンパイル",price:0,genre:"RPG",s:0,x:0},
+{id:1688,title:"ブラスターバーン総集編(前編)",hard:"MSX2",year:1989,maker:"コンパイル",price:0,genre:"シューティング",s:0,x:0},
+{id:1658,title:"ルーンマスター三国英傑伝",hard:"MSX2",year:1991,maker:"コンパイル",price:0,genre:"テーブル",s:0,x:0},
+{id:1657,title:"反生命戦機アンドロギュヌス",hard:"MSX2",year:1987,maker:"エディア（日本テレネット）",price:770,genre:"シューティング",s:0,x:0},
+{id:1652,title:"真・魔王ゴルべリアス",hard:"MSX2",year:1988,maker:"コンパイル",price:550,genre:"アクションRPG",s:0,x:1},
+{id:1648,title:"アークスII Silent Symphony",hard:"MSX2",year:1990,maker:"エディア（日本テレネット）",price:770,genre:"RPG",s:0,x:0},
+{id:1646,title:"にゃんぴ☆これくしょん",hard:"MSX2",year:1990,maker:"コンパイル",price:0,genre:"パズル",s:0,x:0},
+{id:1638,title:"エルスリード",hard:"MSX2",year:1988,maker:"メサイヤ（extreme）",price:770,genre:"シミュレーション",s:0,x:0},
+{id:1635,title:"RELICS",hard:"MSX2",year:1986,maker:"ボーステック",price:0,genre:"アクション",s:0,x:0},
+{id:1624,title:"悶々怪物　モンモンモンスター",hard:"MSX2",year:1989,maker:"HOT-B",price:770,genre:"アクション",s:0,x:0},
+{id:1616,title:"ルーンマスターII",hard:"MSX2",year:1990,maker:"コンパイル",price:0,genre:"テーブル",s:0,x:0},
+{id:1615,title:"ナビチューン・ドラゴン航海記",hard:"MSX2",year:1989,maker:"工画堂スタジオ",price:770,genre:"RPG",s:0,x:0},
+{id:1610,title:"スーパートリトーン",hard:"MSX2",year:1986,maker:"クリエイティブ・ブレイン",price:770,genre:"アクションRPG",s:0,x:1},
+{id:1607,title:"グレイテストドライバー",hard:"MSX2",year:1988,maker:"T&E SOFT",price:550,genre:"レース",s:0,x:0},
+{id:1599,title:"ランダーの冒険2",hard:"MSX2",year:1989,maker:"コンパイル",price:0,genre:"RPG",s:0,x:0},
+{id:1589,title:"アメリカンサクセス",hard:"MSX2",year:1989,maker:"ウィンキーソフト",price:0,genre:"テーブル",s:0,x:0},
+{id:1580,title:"魔晶伝紀 ラ・ヴァルー",hard:"MSX2",year:1990,maker:"工画堂スタジオ",price:770,genre:"RPG",s:0,x:0},
+{id:1576,title:"真・魔王ゴルべリアス　先取り縦スクロール面",hard:"MSX2",year:1988,maker:"コンパイル",price:0,genre:"アクション",s:0,x:0},
+{id:1575,title:"ファイアーホーク",hard:"MSX2",year:1989,maker:"ゲームアーツ",price:770,genre:"アクションシューティング",s:0,x:0},
+{id:1567,title:"真・魔王ゴルベリアス　先取り横スクロール面",hard:"MSX2",year:1988,maker:"コンパイル",price:0,genre:"アクション",s:0,x:0},
+{id:1563,title:"パラメデス",hard:"MSX2",year:1990,maker:"HOT-B",price:770,genre:"パズル",s:0,x:0},
+{id:1561,title:"マッドライダー",hard:"MSX2",year:1987,maker:"キャリーラボ",price:0,genre:"レース",s:0,x:1},
+{id:1549,title:"ハイドライド",hard:"MSX2",year:1985,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1545,title:"りっくとみっくの大冒険",hard:"MSX2",year:1987,maker:"ハミングバードソフト",price:550,genre:"アクション",s:0,x:0},
+{id:1527,title:"スーパーコックス",hard:"MSX2",year:1989,maker:"コンパイル",price:0,genre:"アクションRPG",s:0,x:1},
+{id:1522,title:"忍者",hard:"MSX2",year:1988,maker:"ボーステック",price:0,genre:"シミュレーション",s:0,x:0},
+{id:1521,title:"ハイドライド3",hard:"MSX2",year:1987,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1518,title:"ちるどれんうぉーず",hard:"MSX2",year:1989,maker:"コンパイル",price:0,genre:"シミュレーション",s:0,x:0},
+{id:1513,title:"アンデッドライン",hard:"MSX2",year:1989,maker:"T&E SOFT",price:550,genre:"アクション",s:0,x:1},
+{id:1510,title:"うさ雀 覇邪王の復活",hard:"MSX2",year:1989,maker:"コンパイル",price:0,genre:"テーブル",s:0,x:0},
+{id:1508,title:"カサブランカに愛を",hard:"MSX2",year:1988,maker:"シンキングラビット",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:1505,title:"XakII",hard:"MSX2",year:1990,maker:"マイクロキャビン",price:770,genre:"アクションRPG",s:0,x:0},
+{id:1495,title:"シュヴァルツシルトII 帝國ノ背信",hard:"MSX2",year:1990,maker:"工画堂スタジオ",price:770,genre:"シミュレーション",s:0,x:0},
+{id:1492,title:"うっでいぽこ",hard:"MSX2",year:1987,maker:"dB-SOFT",price:770,genre:"アクション",s:0,x:0},
+{id:1488,title:"原宿AFTERDARK",hard:"MSX2",year:1989,maker:"工画堂スタジオ",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:1468,title:"ランダーの冒険",hard:"MSX2",year:1989,maker:"コンパイル",price:0,genre:"RPG",s:0,x:1},
+{id:1467,title:"ドラゴンスレイヤー英雄伝説",hard:"MSX2",year:1990,maker:"日本ファルコム",price:880,genre:"RPG",s:0,x:0},
+{id:1453,title:"ドラゴンスレイヤーIV ドラスレファミリー",hard:"MSX2",year:1987,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:1},
+{id:1450,title:"真魔王ゴルベリアス図鑑",hard:"MSX2",year:1989,maker:"コンパイル",price:0,genre:"その他",s:0,x:0},
+{id:1447,title:"Xak −ガゼルの塔−",hard:"MSX2",year:1991,maker:"マイクロキャビン",price:770,genre:"RPG",s:0,x:0},
+{id:1441,title:"ブラスターバーン スコアトライアル",hard:"MSX2",year:1991,maker:"コンパイル",price:0,genre:"シューティング",s:0,x:0},
+{id:1435,title:"ランダーバーン",hard:"MSX2",year:1990,maker:"コンパイル",price:0,genre:"シューティング",s:0,x:0},
+{id:1433,title:"キャンペーン版大戦略II",hard:"MSX2",year:1992,maker:"システムソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:1430,title:"グリーンクリスタル",hard:"MSX2",year:1992,maker:"コンパイル",price:0,genre:"RPG",s:0,x:0},
+{id:1429,title:"ロマンシア",hard:"MSX2",year:1986,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:0},
+{id:1426,title:"ファイナルジャブーン",hard:"MSX2",year:1991,maker:"コンパイル",price:0,genre:"アクション",s:0,x:0},
+{id:1417,title:"あーくしゅ",hard:"MSX2",year:1990,maker:"エディア（日本テレネット）",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:1416,title:"ケロ助の極寒地獄",hard:"MSX2",year:1991,maker:"コンパイル",price:0,genre:"アクション",s:0,x:0},
+{id:1409,title:"ジャブーンランナー",hard:"MSX2",year:1991,maker:"コンパイル",price:0,genre:"アクション",s:0,x:0},
+{id:1408,title:"ワンダラーズ フロム イース",hard:"MSX2",year:1989,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:1},
+{id:1403,title:"サムライキング メガスオンZ",hard:"MSX2",year:1989,maker:"コンパイル",price:0,genre:"アドベンチャー",s:0,x:0},
+{id:1402,title:"イースII",hard:"MSX2",year:1988,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:1},
+{id:1399,title:"平安妖怪伝",hard:"MSX2",year:1991,maker:"コンパイル",price:0,genre:"アドベンチャー",s:0,x:0},
+{id:1398,title:"イース",hard:"MSX2",year:1987,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:1},
+{id:1395,title:"人生はジャブーン",hard:"MSX2",year:1991,maker:"コンパイル",price:0,genre:"アクション",s:0,x:0},
+{id:1390,title:"XZR II",hard:"MSX2",year:1989,maker:"エディア（日本テレネット）",price:770,genre:"アクションRPG",s:0,x:0},
+{id:1351,title:"ルーンマスター",hard:"MSX2",year:1989,maker:"コンパイル",price:0,genre:"テーブル",s:0,x:0},
+{id:1334,title:"シュヴァルツシルト 狂嵐の銀河",hard:"MSX2",year:1989,maker:"工画堂スタジオ",price:770,genre:"シミュレーション",s:0,x:0},
+{id:1299,title:"スペースマンボウ",hard:"MSX2",year:1989,maker:"KONAMI",price:550,genre:"シューティング",s:0,x:0},
+{id:1291,title:"ウシャス",hard:"MSX2",year:1987,maker:"KONAMI",price:550,genre:"アクション",s:0,x:0},
+{id:1209,title:"FRAY",hard:"MSX2",year:1990,maker:"マイクロキャビン",price:770,genre:"アクションRPG",s:0,x:0},
+{id:1185,title:"XZR 破滅の偶像",hard:"MSX2",year:1988,maker:"エディア（日本テレネット）",price:770,genre:"アクションRPG",s:0,x:0},
+{id:1182,title:"悪魔城ドラキュラ",hard:"MSX2",year:1986,maker:"KONAMI",price:550,genre:"アクション",s:0,x:0},
+{id:1176,title:"ティル・ナ・ノーグ",hard:"MSX2",year:1990,maker:"システムソフト",price:770,genre:"RPG",s:0,x:0},
+{id:1170,title:"極道陣取り",hard:"MSX2",year:1989,maker:"マイクロネット",price:770,genre:"シミュレーション",s:0,x:0},
+{id:1163,title:"アルギースの翼",hard:"MSX2",year:1988,maker:"工画堂スタジオ",price:880,genre:"RPG",s:0,x:0},
+{id:997,title:"スーパーロードランナー",hard:"MSX2",year:1987,maker:"Tozai Games",price:770,genre:"アクション",s:0,x:0},
+{id:964,title:"ザナックEX",hard:"MSX2",year:1986,maker:"コンパイル",price:0,genre:"シューティング",s:0,x:1},
+{id:958,title:"DIRES -giger・loop-",hard:"MSX2",year:1987,maker:"ボーステック",price:0,genre:"アクション",s:0,x:0},
+{id:909,title:"にゃんぴ",hard:"MSX2",year:1990,maker:"コンパイル",price:0,genre:"パズル",s:0,x:0},
+{id:891,title:"セイレーン",hard:"MSX2",year:1988,maker:"マイクロキャビン",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:866,title:"T.N.T",hard:"MSX2",year:1987,maker:"ボーステック",price:0,genre:"アクション",s:0,x:0},
+{id:653,title:"クリムゾンIII",hard:"MSX2",year:1990,maker:"クリスタルソフト",price:770,genre:"RPG",s:0,x:0},
+{id:630,title:"フランチック",hard:"MSX2",year:1992,maker:"ANMA",price:1100,genre:"アクション",s:0,x:0},
+{id:617,title:"マース",hard:"MSX2",year:1988,maker:"dB-SOFT",price:1100,genre:"シューティング",s:0,x:0},
+{id:599,title:"真魔王ゴルベリアス PLUS",hard:"MSX2",year:null,maker:"コンパイル",price:1650,genre:"アクションRPG",s:0,x:0},
+{id:595,title:"ブラスターバーン総集編(後編)",hard:"MSX2",year:1989,maker:"コンパイル",price:2200,genre:"シューティング",s:0,x:0},
+{id:594,title:"ブラスターバーン総集編(前編)",hard:"MSX2",year:1989,maker:"コンパイル",price:2200,genre:"シューティング",s:0,x:0},
+{id:588,title:"ＤＳコレクション４",hard:"MSX2",year:1989,maker:"コンパイル",price:550,genre:"その他",s:0,x:0},
+{id:581,title:"ＤＳコレクション１　〜ジャブーンコレション for MSX2〜",hard:"MSX2",year:1992,maker:"コンパイル",price:550,genre:"アクション",s:0,x:0},
+{id:554,title:"ハイディフォス",hard:"MSX2",year:1989,maker:"ヘルツ",price:770,genre:"シューティング",s:0,x:1},
+{id:550,title:"サイコワールド",hard:"MSX2",year:1988,maker:"ヘルツ",price:770,genre:"アクション",s:0,x:1},
+{id:511,title:"クリムゾンII",hard:"MSX2",year:1989,maker:"クリスタルソフト",price:770,genre:"RPG",s:0,x:0},
+{id:505,title:"クリムゾン",hard:"MSX2",year:1987,maker:"クリスタルソフト",price:770,genre:"RPG",s:0,x:0},
+{id:474,title:"めいず君",hard:"MSX2",year:1987,maker:"エディア（日本テレネット）",price:770,genre:"パズル",s:0,x:0},
+{id:378,title:"DCコネクション",hard:"MSX2",year:1989,maker:"リバーヒルソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:367,title:"中華大仙",hard:"MSX2",year:1988,maker:"HOT-B",price:770,genre:"シューティング",s:0,x:0},
+{id:294,title:"魔導師ラルバ",hard:"MSX2",year:1990,maker:"コンパイル",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:286,title:"刑事大打撃〜社長令嬢誘拐事件〜",hard:"MSX2",year:1987,maker:"ファミリーソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:270,title:"ミッドガルツ・デュアルサイド",hard:"MSX2",year:1989,maker:"エディア（日本テレネット）",price:770,genre:"シューティング",s:0,x:0},
+{id:260,title:"Gaudi バルセロナの風",hard:"MSX2",year:1989,maker:"エディア（日本テレネット）",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:252,title:"Niko2 ニコニコ",hard:"MSX2",year:1991,maker:"エディア（日本テレネット）",price:770,genre:"アクション",s:0,x:0},
+{id:251,title:"ARCUS",hard:"MSX2",year:1989,maker:"エディア（日本テレネット）",price:770,genre:"RPG",s:0,x:0},
+{id:244,title:"夢幻戦士ヴァリスII",hard:"MSX2",year:1989,maker:"エディア（日本テレネット）",price:770,genre:"アクション",s:0,x:0},
+{id:240,title:"SUPER大戦略",hard:"MSX2",year:1989,maker:"マイクロキャビン",price:880,genre:"シミュレーション",s:0,x:0},
+{id:239,title:"大戦略",hard:"MSX2",year:1987,maker:"マイクロキャビン",price:880,genre:"シミュレーション",s:0,x:0},
+{id:234,title:"Xak",hard:"MSX2",year:1989,maker:"マイクロキャビン",price:770,genre:"アクションRPG",s:0,x:0},
+{id:233,title:"THE TOWER OF CABIN？ -キャビンパニック-",hard:"MSX2",year:1992,maker:"マイクロキャビン",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:162,title:"幽霊君",hard:"MSX2",year:1988,maker:"システムサコム",price:550,genre:"アクション",s:0,x:0},
+{id:147,title:"EmmyII",hard:"MSX2",year:1986,maker:"工画堂スタジオ",price:440,genre:"その他",s:0,x:0},
+{id:121,title:"MSXTraiN MSXトレイン",hard:"MSX2",year:1993,maker:"モオソフト／ファミリーソフト",price:770,genre:"その他",s:0,x:0},
+{id:120,title:"龍の花園",hard:"MSX2",year:1992,maker:"モオソフト／ファミリーソフト",price:770,genre:"アドベンチャー",s:0,x:0},
+{id:96,title:"神の聖都",hard:"MSX2",year:1989,maker:"パンサーソフト",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:9085476,title:"アンデッドライン",hard:"MSX2 Switch",year:1989,maker:"T&E SOFT",price:880,genre:"アクション",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000085476"},
+{id:9087620,title:"イース",hard:"MSX2 Switch",year:1987,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000087620"},
+{id:9090683,title:"イースII",hard:"MSX2 Switch",year:1988,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000090683"},
+{id:9112558,title:"かーばんくるぴ",hard:"MSX2 Switch",year:1991,maker:"コンパイル",price:880,genre:"パズル",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000112558"},
+{id:9120985,title:"サイコ・ワールド",hard:"MSX2 Switch",year:1988,maker:"ヘルツ",price:880,genre:"アクション",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000120985"},
+{id:9079985,title:"ザナックEX",hard:"MSX2 Switch",year:1986,maker:"コンパイル",price:880,genre:"シューティング",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000079985"},
+{id:9116307,title:"スーパーコックス",hard:"MSX2 Switch",year:1989,maker:"コンパイル",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000116307"},
+{id:9116297,title:"スーパートリトーン",hard:"MSX2 Switch",year:1986,maker:"クリエイティブ・ブレイン",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000116297"},
+{id:9078993,title:"ドラゴンスレイヤーIV ドラスレファミリー",hard:"MSX2 Switch",year:1987,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000078993"},
+{id:9121610,title:"ハイディフォス",hard:"MSX2 Switch",year:1989,maker:"ヘルツ",price:880,genre:"シューティング",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000121610"},
+{id:9110638,title:"ぷよぷよ",hard:"MSX2 Switch",year:1991,maker:"コンパイル",price:880,genre:"パズル",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000110638"},
+{id:9104064,title:"マッドライダー",hard:"MSX2 Switch",year:1987,maker:"キャリーラボ",price:880,genre:"レース",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000104064"},
+{id:9116902,title:"ランダーの冒険",hard:"MSX2 Switch",year:1989,maker:"コンパイル",price:770,genre:"RPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000116902"},
+{id:9124793,title:"レリクス",hard:"MSX2 Switch",year:1987,maker:"ボーステック",price:880,genre:"アクション",s:1,x:0,u:"https://store-jp.nintendo.com/item/software/D70010000124793"},
+{id:9112561,title:"ワンダーランド オブ カーバンクル",hard:"MSX2 Switch",year:1991,maker:"コンパイル",price:880,genre:"シューティング",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000112561"},
+{id:9094013,title:"ワンダラーズ フロム イース",hard:"MSX2 Switch",year:1989,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000094013"},
+{id:9081436,title:"真・魔王ゴルベリアス",hard:"MSX2 Switch",year:1988,maker:"コンパイル",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000081436"},
+{id:9099009,title:"魔導物語1-2-3",hard:"MSX2 Switch",year:1990,maker:"コンパイル",price:2200,genre:"RPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000099009"},
+{id:9124684,title:"未来",hard:"MSX2 Switch",year:1987,maker:"クリエイティブ・ブレイン",price:880,genre:"アクションRPG",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000124684"},
+{id:9109281,title:"幽霊君",hard:"MSX2 Switch",year:1988,maker:"システムサコム",price:880,genre:"アクション",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000109281"},
+{id:1735,title:"レイドック2 LAST ATTACK",hard:"MSX2+",year:1988,maker:"T&E SOFT",price:550,genre:"シューティング",s:0,x:1},
+{id:1404,title:"琥珀色の遺言",hard:"MSX2+",year:1988,maker:"リバーヒルソフト",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:1080,title:"マスターオブモンスターズ",hard:"MSX2+",year:1989,maker:"システムソフト",price:770,genre:"シミュレーション",s:0,x:0},
+{id:9123090,title:"レイドック2 LAST ATTACK",hard:"MSX2+ Switch",year:1988,maker:"T&E SOFT",price:880,genre:"シューティング",s:1,x:1,u:"https://store-jp.nintendo.com/item/software/D70010000123090"},
+{id:1931,title:"アンティ",hard:"MSX0stack",year:1984,maker:"ボーステック",price:770,genre:"アクション",s:0,x:0},
+{id:1926,title:"魔王ゴルベリアス",hard:"MSX0stack",year:1987,maker:"コンパイル",price:770,genre:"アクションRPG",s:0,x:0},
+{id:1920,title:"ディープダンジョンII　勇士の紋章",hard:"MSX0stack",year:1988,maker:"ハミングバードソフト",price:770,genre:"RPG",s:0,x:0},
+{id:1913,title:"J.P.ウィンクル",hard:"MSX0stack",year:1986,maker:"MSX Licensing Corporation",price:770,genre:"アクション",s:0,x:0},
+{id:1907,title:"ボルフェスと5人の悪魔",hard:"MSX0stack",year:1987,maker:"クリスタルソフト",price:770,genre:"アクションRPG",s:0,x:0},
+{id:1901,title:"ぺんぎんくんWARS",hard:"MSX0stack",year:1985,maker:"MSX Licensing Corporation",price:770,genre:"アクション",s:0,x:0},
+{id:1890,title:"テセウス",hard:"MSX0stack",year:1984,maker:"MSX Licensing Corporation",price:770,genre:"アクション",s:0,x:0},
+{id:1883,title:"ディープダンジョン",hard:"MSX0stack",year:1988,maker:"ハミングバードソフト",price:770,genre:"RPG",s:0,x:0},
+{id:1878,title:"レリクス",hard:"MSX0stack",year:1987,maker:"ボーステック",price:770,genre:"アクション",s:0,x:0},
+{id:1992,title:"パイプライン大作戦",hard:"FC",year:1991,maker:"コンパイル",price:0,genre:"パズル",s:0,x:0},
+{id:1965,title:"ディープダンジョンIV 黒の妖術師",hard:"FC",year:1990,maker:"ハミングバードソフト",price:550,genre:"RPG",s:0,x:0},
+{id:1897,title:"ぷよぷよ ディスクバージョン",hard:"FC",year:1991,maker:"コンパイル",price:990,genre:"パズル",s:0,x:0},
+{id:1881,title:"ぷよぷよ カートリッジバージョン",hard:"FC",year:1993,maker:"コンパイル",price:990,genre:"パズル",s:0,x:0},
+{id:1817,title:"ゴルビーのパイプライン大作戦",hard:"FC",year:1991,maker:"コンパイル",price:550,genre:"パズル",s:0,x:0},
+{id:1670,title:"ザナック（海外Version）",hard:"FC",year:1987,maker:"コンパイル",price:0,genre:"シューティング",s:0,x:0},
+{id:1655,title:"ハイドライド",hard:"FC",year:1989,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1628,title:"8ビットリズムランド",hard:"FC",year:2019,maker:"コロンバスサークル",price:550,genre:"アクション",s:0,x:0},
+{id:1618,title:"バーガータイム",hard:"FC",year:1985,maker:"G-mode",price:550,genre:"アクション",s:0,x:0},
+{id:1605,title:"ヘラクレスの栄光II",hard:"FC",year:1989,maker:"パオン・ディーピー",price:550,genre:"RPG",s:0,x:0},
+{id:1596,title:"ヘラクレスの栄光",hard:"FC",year:1987,maker:"パオン・ディーピー",price:550,genre:"RPG",s:0,x:0},
+{id:1591,title:"カルノフ",hard:"FC",year:1987,maker:"パオン・ディーピー",price:550,genre:"アクションシューティング",s:0,x:0},
+{id:1582,title:"ディーヴァ",hard:"FC",year:1986,maker:"T&E SOFT",price:550,genre:"シミュレーション",s:0,x:0},
+{id:1578,title:"ドラゴンユニット",hard:"FC",year:1990,maker:"アテナ",price:550,genre:"アクション",s:0,x:0},
+{id:1574,title:"ハイドライド・スペシャル",hard:"FC",year:1986,maker:"T&E SOFT",price:0,genre:"アクションRPG",s:0,x:0},
+{id:1548,title:"リングキング",hard:"FC",year:1987,maker:"ウッドプレイス",price:330,genre:"スポーツ",s:0,x:0},
+{id:1544,title:"ダブルムーン伝説",hard:"FC",year:1992,maker:"メサイヤ（extreme）",price:550,genre:"RPG",s:0,x:0},
+{id:1540,title:"ホッターマンの地底探検",hard:"FC",year:1986,maker:"ユース",price:330,genre:"アクション",s:0,x:0},
+{id:1533,title:"明治維新",hard:"FC",year:1989,maker:"ユース",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:1529,title:"百鬼夜行",hard:"FC",year:1989,maker:"ユース",price:550,genre:"RPG",s:0,x:0},
+{id:1524,title:"海戦ゲーム ネイビーブルー",hard:"FC",year:1992,maker:"ユース",price:550,genre:"シミュレーション",s:0,x:0},
+{id:1517,title:"覇邪の封印",hard:"FC",year:1987,maker:"工画堂スタジオ",price:550,genre:"RPG",s:0,x:0},
+{id:1499,title:"Wit's",hard:"FC",year:1990,maker:"アテナ",price:550,genre:"アクション",s:0,x:0},
+{id:1477,title:"トップルジップ",hard:"FC",year:1987,maker:"ボーステック",price:0,genre:"アクション",s:0,x:0},
+{id:1474,title:"DE・BLOCK",hard:"FC",year:1991,maker:"アテナ",price:550,genre:"パズル",s:0,x:0},
+{id:1411,title:"ラフ ワールド",hard:"FC",year:1990,maker:"サンソフト",price:550,genre:"アクション",s:0,x:0},
+{id:1338,title:"ファミリーブロック",hard:"FC",year:1991,maker:"アテナ",price:550,genre:"アクション",s:0,x:0},
+{id:1317,title:"チャンピオンシップボーリング",hard:"FC",year:1991,maker:"アテナ",price:550,genre:"スポーツ",s:0,x:0},
+{id:1305,title:"ザナック",hard:"FC",year:1986,maker:"コンパイル",price:0,genre:"シューティング",s:0,x:0},
+{id:1302,title:"剣の達人・ソードマスター",hard:"FC",year:1990,maker:"アテナ",price:550,genre:"アクション",s:0,x:0},
+{id:1295,title:"ファミリークイズ 4人はライバル",hard:"FC",year:1988,maker:"アテナ",price:550,genre:"クイズ",s:0,x:0},
+{id:1253,title:"コスモポリス ギャリバン",hard:"FC",year:1988,maker:"日本物産",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1247,title:"マグマックス",hard:"FC",year:1986,maker:"日本物産",price:550,genre:"シューティング",s:0,x:0},
+{id:1241,title:"ブービーキッズ",hard:"FC",year:1987,maker:"日本物産",price:550,genre:"アクション",s:0,x:0},
+{id:1220,title:"テラクレスタ",hard:"FC",year:1986,maker:"日本物産",price:550,genre:"シューティング",s:0,x:0},
+{id:1207,title:"セクロス",hard:"FC",year:1986,maker:"日本物産",price:550,genre:"シューティング",s:0,x:0},
+{id:1206,title:"クレイジークライマー",hard:"FC",year:1986,maker:"日本物産",price:550,genre:"アクション",s:0,x:0},
+{id:1089,title:"バトルフォーミュラ",hard:"FC",year:1991,maker:"サンソフト",price:550,genre:"アクション",s:0,x:0},
+{id:1011,title:"リップルアイランド",hard:"FC",year:1988,maker:"サンソフト",price:550,genre:"アドベンチャー",s:0,x:0},
+{id:993,title:"大戦略",hard:"FC",year:1988,maker:"ボーステック",price:880,genre:"シミュレーション",s:0,x:0},
+{id:980,title:"将棋竜王戦",hard:"FC",year:1991,maker:"I'MAX",price:550,genre:"テーブル",s:0,x:0},
+{id:905,title:"マジック・ジョン",hard:"FC",year:1990,maker:"ジャレコ",price:550,genre:"アクション",s:0,x:0},
+{id:902,title:"バギーポッパー",hard:"FC",year:1986,maker:"G-mode",price:550,genre:"レース",s:0,x:0},
+{id:897,title:"大怪獣デブラス",hard:"FC",year:1990,maker:"G-mode",price:550,genre:"シミュレーションRPG",s:0,x:0},
+{id:886,title:"シティコネクション",hard:"FC",year:1985,maker:"ジャレコ",price:550,genre:"アクション",s:0,x:0},
+{id:879,title:"アーガス",hard:"FC",year:1986,maker:"ジャレコ",price:550,genre:"シューティング",s:0,x:0},
+{id:873,title:"エスパ冒険隊",hard:"FC",year:1987,maker:"ジャレコ",price:550,genre:"アクション",s:0,x:0},
+{id:871,title:"バイオ戦士DAN インクリーザーとの闘い",hard:"FC",year:1987,maker:"ジャレコ",price:550,genre:"アクション",s:0,x:0},
+{id:869,title:"WORLD GRAND-PRIX POLE to FINISH",hard:"FC",year:1988,maker:"G-mode",price:550,genre:"レース",s:0,x:0},
+{id:868,title:"ゴルフ倶楽部 バーディ・ラッシュ",hard:"FC",year:1987,maker:"G-mode",price:550,genre:"スポーツ",s:0,x:0},
+{id:863,title:"フィールドコンバット",hard:"FC",year:1985,maker:"ジャレコ",price:550,genre:"シューティング",s:0,x:0},
+{id:862,title:"フォーメーションZ",hard:"FC",year:1985,maker:"ジャレコ",price:550,genre:"シューティング",s:0,x:0},
+{id:861,title:"じゃじゃ丸の大冒険",hard:"FC",year:1986,maker:"ジャレコ",price:550,genre:"アクション",s:0,x:0},
+{id:859,title:"ダブルドラゴン3",hard:"FC",year:1991,maker:"アークシステムワークス（テクノスジャパン）",price:550,genre:"アクション",s:0,x:0},
+{id:854,title:"サッカーリーグ ウィナーズカップ",hard:"FC",year:1988,maker:"G-mode",price:550,genre:"スポーツ",s:0,x:0},
+{id:853,title:"ギミック",hard:"FC",year:1992,maker:"サンソフト",price:550,genre:"アクション",s:0,x:0},
+{id:850,title:"忍者 じゃじゃ丸くん",hard:"FC",year:1985,maker:"ジャレコ",price:550,genre:"アクション",s:0,x:0},
+{id:849,title:"エクセリオン",hard:"FC",year:1985,maker:"ジャレコ",price:550,genre:"シューティング",s:0,x:0},
+{id:847,title:"リトルマジック",hard:"FC",year:1990,maker:"G-mode",price:550,genre:"シミュレーションRPG",s:0,x:0},
+{id:846,title:"ヘビーバレル",hard:"FC",year:1990,maker:"G-mode",price:550,genre:"アクション",s:0,x:0},
+{id:845,title:"アトランチスの謎",hard:"FC",year:1986,maker:"サンソフト",price:550,genre:"アクション",s:0,x:0},
+{id:842,title:"ダークロード",hard:"FC",year:1991,maker:"G-mode",price:550,genre:"RPG",s:0,x:0},
+{id:841,title:"B-ウイング",hard:"FC",year:1986,maker:"G-mode",price:550,genre:"シューティング",s:0,x:0},
+{id:839,title:"スーパーアラビアン",hard:"FC",year:1985,maker:"サンソフト",price:550,genre:"アクション",s:0,x:0},
+{id:838,title:"ルート16ターボ",hard:"FC",year:1985,maker:"サンソフト",price:550,genre:"アクション",s:0,x:0},
+{id:837,title:"へべれけ",hard:"FC",year:1991,maker:"サンソフト",price:550,genre:"アクション",s:0,x:0},
+{id:836,title:"U.S.CHAMPIONSHIP V'BALL",hard:"FC",year:1989,maker:"アークシステムワークス（テクノスジャパン）",price:550,genre:"スポーツ",s:0,x:0},
+{id:835,title:"熱血高校ドッジボール部",hard:"FC",year:1988,maker:"アークシステムワークス（テクノスジャパン）",price:550,genre:"スポーツ",s:0,x:0},
+{id:834,title:"ダブルドラゴン2 ザ・リベンジ",hard:"FC",year:1989,maker:"アークシステムワークス（テクノスジャパン）",price:550,genre:"アクション",s:0,x:0},
+{id:831,title:"かんしゃく玉なげカン太郎の東海道五十三次",hard:"FC",year:1986,maker:"サンソフト",price:550,genre:"アクション",s:0,x:0},
+{id:830,title:"超惑星戦記メタファイト",hard:"FC",year:1988,maker:"サンソフト",price:550,genre:"アクション",s:0,x:0},
+{id:829,title:"上海",hard:"FC",year:1987,maker:"サンソフト",price:550,genre:"テーブル",s:0,x:0},
+{id:828,title:"マドゥーラの翼",hard:"FC",year:1985,maker:"サンソフト",price:550,genre:"アクション",s:0,x:0},
+{id:827,title:"いっき",hard:"FC",year:1985,maker:"サンソフト",price:550,genre:"アクション",s:0,x:0},
+{id:826,title:"ダウンタウン熱血行進曲　それゆけ大運動会",hard:"FC",year:1990,maker:"アークシステムワークス（テクノスジャパン）",price:550,genre:"アクション",s:0,x:0},
+{id:825,title:"すごろクエスト",hard:"FC",year:1991,maker:"アークシステムワークス（テクノスジャパン）",price:550,genre:"RPG",s:0,x:0},
+{id:824,title:"ダブルドラゴン",hard:"FC",year:1988,maker:"アークシステムワークス（テクノスジャパン）",price:550,genre:"アクション",s:0,x:0},
+{id:823,title:"ダウンタウン熱血物語",hard:"FC",year:1989,maker:"アークシステムワークス（テクノスジャパン）",price:550,genre:"アクション",s:0,x:0},
+{id:822,title:"熱血硬派くにおくん",hard:"FC",year:1987,maker:"アークシステムワークス（テクノスジャパン）",price:550,genre:"アクション",s:0,x:0},
+{id:814,title:"レリクス暗黒要塞",hard:"FC",year:1987,maker:"ボーステック",price:0,genre:"アクション",s:0,x:0},
+{id:1875,title:"魔導物語 はなまる大幼稚園児",hard:"SFC",year:1996,maker:"コンパイル",price:990,genre:"RPG",s:0,x:0},
+{id:1811,title:"ソード・ワールドSFC2 いにしえの巨人伝説",hard:"SFC",year:1994,maker:"T&E SOFT",price:880,genre:"RPG",s:0,x:0},
+{id:1807,title:"ソード・ワールドSFC",hard:"SFC",year:1993,maker:"T&E SOFT",price:880,genre:"RPG",s:0,x:0},
+{id:1806,title:"豪槍神雷伝説 武者",hard:"SFC",year:1992,maker:"データム・ポリスター",price:880,genre:"アクション",s:0,x:0},
+{id:1803,title:"ロードス島戦記",hard:"SFC",year:1995,maker:"KADOKAWA",price:880,genre:"RPG",s:0,x:0},
+{id:1773,title:"クオンパ",hard:"SFC",year:1996,maker:"T&E SOFT",price:550,genre:"パズル",s:0,x:0},
+{id:1727,title:"デビルズコース",hard:"SFC",year:1993,maker:"T&E SOFT",price:550,genre:"スポーツ",s:0,x:0},
+{id:1629,title:"ヘラクレスの栄光III 神々の沈黙",hard:"SFC",year:1992,maker:"パオン・ディーピー",price:880,genre:"RPG",s:0,x:0},
+{id:1496,title:"天使の詩 白き翼の祈り",hard:"SFC",year:1994,maker:"エディア（日本テレネット）",price:880,genre:"RPG",s:0,x:0},
+{id:1486,title:"プロ麻雀 極II",hard:"SFC",year:1994,maker:"アテナ",price:880,genre:"テーブル",s:0,x:0},
+{id:1470,title:"SUPERヴァリス 赤き月の乙女",hard:"SFC",year:1992,maker:"エディア（日本テレネット）",price:880,genre:"アクション",s:0,x:0},
+{id:1407,title:"クロックタワー",hard:"SFC",year:1995,maker:"サンソフト",price:880,genre:"アドベンチャー",s:0,x:0},
+{id:1384,title:"プロ麻雀 極",hard:"SFC",year:1993,maker:"アテナ",price:880,genre:"テーブル",s:0,x:0},
+{id:1380,title:"バイオメタル",hard:"SFC",year:1993,maker:"アテナ",price:880,genre:"シューティング",s:0,x:0},
+{id:1362,title:"スーパー競輪",hard:"SFC",year:1995,maker:"I'MAX",price:880,genre:"スポーツ",s:0,x:0},
+{id:1344,title:"スーパーボウリング",hard:"SFC",year:1992,maker:"アテナ",price:880,genre:"スポーツ",s:0,x:0},
+{id:1327,title:"描いて・作って・遊べる デザエモン",hard:"SFC",year:1994,maker:"アテナ",price:880,genre:"コンストラクション",s:0,x:0},
+{id:1307,title:"もってけOh！ドロボー",hard:"SFC",year:1995,maker:"G-mode",price:880,genre:"テーブル",s:0,x:0},
+{id:1296,title:"S.T.G",hard:"SFC",year:1992,maker:"アテナ",price:880,genre:"シューティング",s:0,x:0},
+{id:1246,title:"パワーアスリート",hard:"SFC",year:1991,maker:"カネコ",price:880,genre:"格闘アクション",s:0,x:0},
+{id:1234,title:"超兄貴 爆烈乱闘篇",hard:"SFC",year:1995,maker:"メサイヤ（extreme）",price:880,genre:"格闘アクション",s:0,x:0},
+{id:1233,title:"デア ラングリッサー",hard:"SFC",year:1995,maker:"メサイヤ（extreme）",price:880,genre:"シミュレーションRPG",s:0,x:0},
+{id:1226,title:"重装機兵ヴァルケン",hard:"SFC",year:1992,maker:"メサイヤ（extreme）",price:880,genre:"アクション",s:0,x:0},
+{id:1111,title:"SUPER麻雀3 辛口",hard:"SFC",year:1994,maker:"I'MAX",price:880,genre:"テーブル",s:0,x:0},
+{id:1098,title:"激突弾丸自動車決戦 バトルモービル",hard:"SFC",year:1993,maker:"システムサコム",price:880,genre:"アクション",s:0,x:0},
+{id:1078,title:"Xak",hard:"SFC",year:1993,maker:"サンソフト",price:880,genre:"アクションRPG",s:0,x:0},
+{id:1055,title:"怒りの要塞",hard:"SFC",year:1993,maker:"ジャレコ",price:880,genre:"アクション",s:0,x:0},
+{id:1037,title:"スーパー高校野球 一球入魂",hard:"SFC",year:1996,maker:"I'MAX",price:880,genre:"スポーツ",s:0,x:0},
+{id:1034,title:"戦え原始人3 主役はやっぱりJOE&MAC",hard:"SFC",year:1993,maker:"G-mode",price:880,genre:"アクション",s:0,x:0},
+{id:1015,title:"ノイギーア 海と風の鼓動",hard:"SFC",year:1993,maker:"エディア（日本テレネット）",price:880,genre:"RPG",s:0,x:0},
+{id:1006,title:"SUPER将棋2",hard:"SFC",year:1994,maker:"I'MAX",price:880,genre:"テーブル",s:0,x:0},
+{id:1001,title:"サイコドリーム",hard:"SFC",year:1992,maker:"エディア（日本テレネット）",price:880,genre:"アクション",s:0,x:0},
+{id:1000,title:"サイドポケット",hard:"SFC",year:1994,maker:"G-mode",price:880,genre:"テーブル",s:0,x:0},
+{id:995,title:"SUPER麻雀2",hard:"SFC",year:1993,maker:"I'MAX",price:880,genre:"テーブル",s:0,x:0},
+{id:987,title:"SUPER花札 弐",hard:"SFC",year:1995,maker:"I'MAX",price:880,genre:"テーブル",s:0,x:0},
+{id:981,title:"戦え原始人2 ルーキーの冒険",hard:"SFC",year:1992,maker:"G-mode",price:880,genre:"アクション",s:0,x:0},
+{id:971,title:"すごいへべれけ",hard:"SFC",year:1994,maker:"サンソフト",price:880,genre:"アクション",s:0,x:0},
+{id:965,title:"ぽっぷるメイル",hard:"SFC",year:1994,maker:"日本ファルコム",price:880,genre:"アクションRPG",s:0,x:0},
+{id:960,title:"はしれへべれけ",hard:"SFC",year:1994,maker:"サンソフト",price:880,genre:"レース",s:0,x:0},
+{id:955,title:"ポポイっとへべれけ",hard:"SFC",year:1995,maker:"サンソフト",price:880,genre:"パズル",s:0,x:0},
+{id:952,title:"コスモポリス ギャリバン",hard:"SFC",year:1993,maker:"日本物産",price:880,genre:"アクション",s:0,x:0},
+{id:946,title:"ファイターズヒストリー",hard:"SFC",year:1994,maker:"G-mode",price:880,genre:"格闘アクション",s:0,x:0},
+{id:936,title:"スーパー バーディ・ラッシュ",hard:"SFC",year:1992,maker:"G-mode",price:880,genre:"スポーツ",s:0,x:0},
+{id:928,title:"ラッシングビート修羅",hard:"SFC",year:1993,maker:"ジャレコ",price:880,genre:"アクション",s:0,x:0},
+{id:927,title:"コンバットライブス",hard:"SFC",year:1992,maker:"アークシステムワークス（テクノスジャパン）",price:880,genre:"アクション",s:0,x:0},
+{id:916,title:"どっすん！岩石バトル",hard:"SFC",year:1994,maker:"I'MAX",price:880,genre:"パズル",s:0,x:0},
+{id:913,title:"ラッシングビート乱 複製都市",hard:"SFC",year:1992,maker:"ジャレコ",price:880,genre:"アクション",s:0,x:0},
+{id:912,title:"ラッシングビート",hard:"SFC",year:1992,maker:"ジャレコ",price:880,genre:"アクション",s:0,x:0},
+{id:910,title:"へべれけのぽぷーん",hard:"SFC",year:1993,maker:"サンソフト",price:880,genre:"パズル",s:0,x:0},
+{id:907,title:"ボール・ブレッド・ガン",hard:"SFC",year:1995,maker:"I'MAX",price:880,genre:"シミュレーション",s:0,x:0},
+{id:903,title:"リターン オブ ダブルドラゴン",hard:"SFC",year:1992,maker:"アークシステムワークス（テクノスジャパン）",price:880,genre:"アクション",s:0,x:0},
+{id:900,title:"SUPER花札",hard:"SFC",year:1994,maker:"I'MAX",price:880,genre:"テーブル",s:0,x:0},
+{id:895,title:"初代熱血硬派くにおくん",hard:"SFC",year:1992,maker:"アークシステムワークス（テクノスジャパン）",price:880,genre:"アクション",s:0,x:0},
+{id:893,title:"SUPER麻雀",hard:"SFC",year:1992,maker:"I'MAX",price:880,genre:"テーブル",s:0,x:0},
+{id:892,title:"SUPER！！パチンコ",hard:"SFC",year:1994,maker:"I'MAX",price:880,genre:"テーブル",s:0,x:0},
+{id:888,title:"イースⅤ 失われた砂の都ケフィン",hard:"SFC",year:1995,maker:"日本ファルコム",price:880,genre:"RPG",s:0,x:0},
+{id:878,title:"アルバートオデッセイ",hard:"SFC",year:1993,maker:"サンソフト",price:880,genre:"RPG",s:0,x:0},
+{id:1870,title:"魔導物語A ドキドキばけ～しょん",hard:"ゲームギア",year:1995,maker:"コンパイル",price:990,genre:"RPG",s:0,x:0},
+{id:1865,title:"魔導物語III 究極女王様",hard:"ゲームギア",year:1994,maker:"コンパイル",price:990,genre:"RPG",s:0,x:0},
+{id:1857,title:"魔導物語II ～アルル16才～",hard:"ゲームギア",year:1994,maker:"コンパイル",price:990,genre:"RPG",s:0,x:0},
+{id:1852,title:"魔導物語I 3つの魔導球",hard:"ゲームギア",year:1993,maker:"コンパイル",price:990,genre:"RPG",s:0,x:0},
+{id:1941,title:"スーパーハイドライド",hard:"メガドライブ",year:1989,maker:"T&E SOFT",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1866,title:"魔導物語I",hard:"メガドライブ",year:1996,maker:"コンパイル",price:990,genre:"RPG",s:0,x:0},
+{id:1662,title:"スタークルーザー",hard:"メガドライブ",year:1990,maker:"メサイヤ（extreme）",price:880,genre:"アクションRPG",s:0,x:0},
+{id:1647,title:"アンデッドライン",hard:"メガドライブ",year:1991,maker:"T&E SOFT",price:550,genre:"アクションシューティング",s:0,x:0},
+{id:1583,title:"チェルノブ",hard:"メガドライブ",year:1992,maker:"パオン・ディーピー",price:880,genre:"アクションシューティング",s:0,x:0},
+{id:1569,title:"空牙",hard:"メガドライブ",year:1991,maker:"パオン・ディーピー",price:880,genre:"シューティング",s:0,x:0},
+{id:1479,title:"超闘竜列伝ディノランド",hard:"メガドライブ",year:1991,maker:"エディア（日本テレネット）",price:880,genre:"テーブル",s:0,x:0},
+{id:1456,title:"魔物ハンター妖子 第7の警鐘",hard:"メガドライブ",year:1991,maker:"メサイヤ（extreme）",price:880,genre:"アクション",s:0,x:0},
+{id:1443,title:"ヴィクセン357",hard:"メガドライブ",year:1992,maker:"メサイヤ（extreme）",price:880,genre:"シミュレーション",s:0,x:0},
+{id:1370,title:"エル・ヴィエント",hard:"メガドライブ",year:1991,maker:"エディア（日本テレネット）",price:880,genre:"アクション",s:0,x:0},
+{id:1357,title:"グレイランサー",hard:"メガドライブ",year:1992,maker:"メサイヤ（extreme）",price:880,genre:"シューティング",s:0,x:0},
+{id:1346,title:"ジノーグ",hard:"メガドライブ",year:1991,maker:"メサイヤ（extreme）",price:880,genre:"シューティング",s:0,x:0},
+{id:1306,title:"重装機兵レイノス",hard:"メガドライブ",year:1990,maker:"メサイヤ（extreme）",price:880,genre:"アクション",s:0,x:0},
+{id:1301,title:"ラングリッサーII",hard:"メガドライブ",year:1994,maker:"メサイヤ（extreme）",price:880,genre:"シミュレーションRPG",s:0,x:0},
+{id:1289,title:"パワーアスリート",hard:"メガドライブ",year:1992,maker:"カネコ",price:880,genre:"格闘アクション",s:0,x:0},
+{id:1284,title:"ワニワニワールド",hard:"メガドライブ",year:1992,maker:"カネコ",price:880,genre:"アクション",s:0,x:0},
+{id:1277,title:"ラングリッサー",hard:"メガドライブ",year:1991,maker:"メサイヤ（extreme）",price:880,genre:"シミュレーションRPG",s:0,x:0},
+{id:1232,title:"シーザーの野望II",hard:"メガドライブ",year:1992,maker:"マイクロネット",price:880,genre:"シミュレーション",s:0,x:0},
+{id:1224,title:"エグザイル 時の狭間へ",hard:"メガドライブ",year:1991,maker:"エディア（日本テレネット）",price:880,genre:"アクションRPG",s:0,x:0},
+{id:1211,title:"エアロブラスターズ",hard:"メガドライブ",year:1991,maker:"カネコ",price:880,genre:"シューティング",s:0,x:0},
+{id:1152,title:"シーザーの野望",hard:"メガドライブ",year:1991,maker:"マイクロネット",price:880,genre:"シミュレーション",s:0,x:0},
+{id:1129,title:"FZ戦記アクシス",hard:"メガドライブ",year:1990,maker:"エディア（日本テレネット）",price:880,genre:"アクション",s:0,x:0},
+{id:1114,title:"カース",hard:"メガドライブ",year:1989,maker:"マイクロネット",price:880,genre:"シューティング",s:0,x:0},
+{id:1010,title:"ヴァリスIII",hard:"メガドライブ",year:1991,maker:"エディア（日本テレネット）",price:880,genre:"アクション",s:0,x:0},
+{id:1005,title:"グラナダ",hard:"メガドライブ",year:1990,maker:"エディア（日本テレネット）",price:880,genre:"シューティング",s:0,x:0},
+{id:973,title:"ガイアレス",hard:"メガドライブ",year:1990,maker:"エディア（日本テレネット）",price:880,genre:"シューティング",s:0,x:0},
+{id:870,title:"サイドポケット",hard:"メガドライブ",year:1992,maker:"G-mode",price:880,genre:"テーブル",s:0,x:0},
+{id:856,title:"ミッドナイトレジスタンス",hard:"メガドライブ",year:1991,maker:"G-mode",price:880,genre:"アクション",s:0,x:0},
+{id:848,title:"クルードバスター",hard:"メガドライブ",year:1992,maker:"G-mode",price:880,genre:"アクション",s:0,x:0},
+{id:266,title:"SDヴァリス",hard:"メガドライブ",year:1992,maker:"エディア（日本テレネット）",price:880,genre:"アクション",s:0,x:0},
+{id:265,title:"斬 夜叉円舞曲",hard:"メガドライブ",year:1991,maker:"エディア（日本テレネット）",price:880,genre:"シミュレーション",s:0,x:0},
+{id:263,title:"アークスオデッセイ",hard:"メガドライブ",year:1991,maker:"エディア（日本テレネット）",price:880,genre:"アクションRPG",s:0,x:0},
+{id:262,title:"夢幻戦士ヴァリス",hard:"メガドライブ",year:1991,maker:"エディア（日本テレネット）",price:880,genre:"アクション",s:0,x:0},
+{id:249,title:"ワンダラーズ フロム イース",hard:"メガドライブ",year:1991,maker:"エディア（日本テレネット）",price:880,genre:"アクションRPG",s:0,x:0},
+{id:1564,title:"栄冠は君に",hard:"PCエンジン",year:1994,maker:"アートディンク",price:880,genre:"シミュレーション",s:0,x:0},
+{id:1558,title:"THE ATLAS",hard:"PCエンジン",year:1994,maker:"アートディンク",price:880,genre:"シミュレーション",s:0,x:0},
+{id:1554,title:"A列車で行こうIII",hard:"PCエンジン",year:1993,maker:"アートディンク",price:880,genre:"シミュレーション",s:0,x:0},
+{id:1480,title:"コズミック・ファンタジー2 冒険少年バン",hard:"PCエンジン",year:1991,maker:"エディア（日本テレネット）",price:990,genre:"RPG",s:0,x:0},
+{id:1475,title:"コズミック・ファンタジー 冒険少年ユウ",hard:"PCエンジン",year:1990,maker:"エディア（日本テレネット）",price:990,genre:"RPG",s:0,x:0},
+{id:1438,title:"弁慶外伝",hard:"PCエンジン",year:1989,maker:"サンソフト",price:990,genre:"RPG",s:0,x:0},
+{id:1432,title:"機装ルーガII The Ends of Shangrila",hard:"PCエンジン",year:1995,maker:"工画堂スタジオ",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1427,title:"アウトライブ",hard:"PCエンジン",year:1989,maker:"サンソフト",price:990,genre:"RPG",s:0,x:0},
+{id:1424,title:"ドロップロック ほらホラ",hard:"PCエンジン",year:1990,maker:"G-mode",price:990,genre:"アクション",s:0,x:0},
+{id:1418,title:"改造町人シュビビンマン2 −新たなる敵−",hard:"PCエンジン",year:1991,maker:"メサイヤ（extreme）",price:990,genre:"アクション",s:0,x:0},
+{id:1413,title:"どらごんEGG！",hard:"PCエンジン",year:1991,maker:"メサイヤ（extreme）",price:990,genre:"アクション",s:0,x:0},
+{id:1406,title:"オーバーライド",hard:"PCエンジン",year:1991,maker:"G-mode",price:990,genre:"シューティング",s:0,x:0},
+{id:1400,title:"ウィニングショット",hard:"PCエンジン",year:1989,maker:"G-mode",price:990,genre:"スポーツ",s:0,x:0},
+{id:1396,title:"ガイフレーム",hard:"PCエンジン",year:1990,maker:"メサイヤ（extreme）",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1392,title:"飛装騎兵カイザード",hard:"PCエンジン",year:1990,maker:"メサイヤ（extreme）",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1387,title:"サイレントデバッガーズ",hard:"PCエンジン",year:1991,maker:"G-mode",price:990,genre:"シューティング",s:0,x:0},
+{id:1383,title:"天使の詩II 堕天使の選択",hard:"PCエンジン",year:1993,maker:"エディア（日本テレネット）",price:990,genre:"RPG",s:0,x:0},
+{id:1379,title:"魔界八犬伝SHADA",hard:"PCエンジン",year:1989,maker:"G-mode",price:990,genre:"RPG",s:0,x:0},
+{id:1373,title:"ならず者戦闘部隊 ブラッディウルフ",hard:"PCエンジン",year:1989,maker:"G-mode",price:990,genre:"アクション",s:0,x:0},
+{id:1368,title:"ガイアの紋章",hard:"PCエンジン",year:1988,maker:"メサイヤ（extreme）",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1364,title:"ウサギの国のカンガルーレース ワラビー!!",hard:"PCエンジン",year:1990,maker:"メサイヤ（extreme）",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1363,title:"ラングリッサー 光輝の末裔",hard:"PCエンジン",year:1993,maker:"メサイヤ（extreme）",price:990,genre:"シミュレーションRPG",s:0,x:0},
+{id:1358,title:"魔晶伝紀ラ・ヴァルー",hard:"PCエンジン",year:1991,maker:"工画堂スタジオ",price:990,genre:"RPG",s:0,x:0},
+{id:1354,title:"天使の詩",hard:"PCエンジン",year:1991,maker:"エディア（日本テレネット）",price:990,genre:"RPG",s:0,x:0},
+{id:1352,title:"モトローダーII",hard:"PCエンジン",year:1991,maker:"メサイヤ（extreme）",price:990,genre:"レース",s:0,x:0},
+{id:1347,title:"ロード・オブ・ウォーズ",hard:"PCエンジン",year:1991,maker:"システムソフト",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1342,title:"謎のマスカレード",hard:"PCエンジン",year:1990,maker:"メサイヤ（extreme）",price:990,genre:"アドベンチャー",s:0,x:0},
+{id:1337,title:"ダブルダンジョン",hard:"PCエンジン",year:1989,maker:"メサイヤ（extreme）",price:990,genre:"RPG",s:0,x:0},
+{id:1333,title:"改造町人シュビビンマン3 異界のプリンセス",hard:"PCエンジン",year:1992,maker:"メサイヤ（extreme）",price:990,genre:"アクション",s:0,x:0},
+{id:1328,title:"エグザイル 時の狭間へ",hard:"PCエンジン",year:1991,maker:"エディア（日本テレネット）",price:990,genre:"アクションRPG",s:0,x:0},
+{id:1323,title:"エナジー",hard:"PCエンジン",year:1989,maker:"メサイヤ（extreme）",price:990,genre:"アクション",s:0,x:0},
+{id:1318,title:"モトローダーMC",hard:"PCエンジン",year:1992,maker:"メサイヤ（extreme）",price:990,genre:"レース",s:0,x:0},
+{id:1313,title:"ヘビーユニット",hard:"PCエンジン",year:1989,maker:"カネコ",price:990,genre:"シューティング",s:0,x:0},
+{id:1279,title:"魔物ハンター妖子 —遠き呼び声—",hard:"PCエンジン",year:1993,maker:"メサイヤ（extreme）",price:990,genre:"アドベンチャー",s:0,x:0},
+{id:1274,title:"魔物ハンター妖子 —魔界からの転校生—",hard:"PCエンジン",year:1992,maker:"メサイヤ（extreme）",price:990,genre:"アドベンチャー",s:0,x:0},
+{id:1227,title:"改造町人シュビビンマン",hard:"PCエンジン",year:1989,maker:"メサイヤ（extreme）",price:990,genre:"アクション",s:0,x:0},
+{id:1217,title:"スーパーシュヴァルツシルト2",hard:"PCエンジン",year:1992,maker:"工画堂スタジオ",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1184,title:"アヴェンジャー",hard:"PCエンジン",year:1990,maker:"エディア（日本テレネット）",price:990,genre:"シューティング",s:0,x:0},
+{id:1174,title:"スーパーシュヴァルツシルト",hard:"PCエンジン",year:1991,maker:"工画堂スタジオ",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1150,title:"グラディウス",hard:"PCエンジン",year:1991,maker:"KONAMI",price:550,genre:"シューティング",s:0,x:0},
+{id:1149,title:"沙羅曼蛇",hard:"PCエンジン",year:1991,maker:"KONAMI",price:550,genre:"シューティング",s:0,x:0},
+{id:1148,title:"出たな!! ツインビー",hard:"PCエンジン",year:1992,maker:"KONAMI",price:550,genre:"シューティング",s:0,x:0},
+{id:1146,title:"機装ルーガ",hard:"PCエンジン",year:1993,maker:"工画堂スタジオ",price:990,genre:"シミュレーション",s:0,x:0},
+{id:1099,title:"Xak III The eternal recurrence",hard:"PCエンジン",year:1993,maker:"マイクロキャビン",price:990,genre:"アクションRPG",s:0,x:0},
+{id:1056,title:"FINAL ZONE II",hard:"PCエンジン",year:1990,maker:"エディア（日本テレネット）",price:990,genre:"アクション",s:0,x:0},
+{id:1048,title:"FRAY CD -Xak外伝-",hard:"PCエンジン",year:1994,maker:"マイクロキャビン",price:990,genre:"アクションRPG",s:0,x:0},
+{id:660,title:"夢幻戦士ヴァリスIV",hard:"PCエンジン",year:1991,maker:"エディア（日本テレネット）",price:990,genre:"アクション",s:0,x:0},
+{id:656,title:"夢幻戦士ヴァリスIII",hard:"PCエンジン",year:1990,maker:"エディア（日本テレネット）",price:990,genre:"アクション",s:0,x:0},
+{id:652,title:"夢幻戦士ヴァリスII",hard:"PCエンジン",year:1989,maker:"エディア（日本テレネット）",price:990,genre:"アクション",s:0,x:0},
+{id:650,title:"夢幻戦士ヴァリス",hard:"PCエンジン",year:1992,maker:"エディア（日本テレネット）",price:990,genre:"アクション",s:0,x:0},
+{id:645,title:"風の伝説ザナドゥⅡ※Tiny版",hard:"PCエンジン",year:1995,maker:"日本ファルコム",price:1100,genre:"アクションRPG",s:0,x:0},
+{id:644,title:"風の伝説ザナドゥⅡ※Full版",hard:"PCエンジン",year:1995,maker:"日本ファルコム",price:1100,genre:"アクションRPG",s:0,x:0},
+{id:642,title:"風の伝説ザナドゥ※Tiny版",hard:"PCエンジン",year:1994,maker:"日本ファルコム",price:1100,genre:"アクションRPG",s:0,x:0},
+{id:641,title:"風の伝説ザナドゥ※Full版",hard:"PCエンジン",year:1994,maker:"日本ファルコム",price:1100,genre:"アクションRPG",s:0,x:0},
+{id:323,title:"モトローダー",hard:"PCエンジン",year:1989,maker:"メサイヤ（extreme）",price:990,genre:"レース",s:0,x:0},
+{id:300,title:"愛・超兄貴※Tiny版",hard:"PCエンジン",year:1995,maker:"メサイヤ（extreme）",price:990,genre:"シューティング",s:0,x:0},
+{id:299,title:"愛・超兄貴※Full版",hard:"PCエンジン",year:1995,maker:"メサイヤ（extreme）",price:990,genre:"シューティング",s:0,x:0},
+{id:298,title:"超兄貴※Tiny版",hard:"PCエンジン",year:1992,maker:"メサイヤ（extreme）",price:990,genre:"シューティング",s:0,x:0},
+{id:297,title:"超兄貴※Full版",hard:"PCエンジン",year:1992,maker:"メサイヤ（extreme）",price:990,genre:"シューティング",s:0,x:0},
+{id:1378,title:"覇邪の封印",hard:"MarkIII",year:1987,maker:"工画堂スタジオ",price:550,genre:"RPG",s:0,x:0},
+{id:1177,title:"魔王ゴルベリアス",hard:"MarkIII",year:1988,maker:"コンパイル",price:550,genre:"アクションRPG",s:0,x:0},
+{id:1786,title:"ファイヤートラップ",hard:"アーケード",year:1986,maker:"ウッドプレイス",price:880,genre:"アクション",s:0,x:0},
+{id:1764,title:"ミッション660",hard:"アーケード",year:1986,maker:"ウッドプレイス",price:880,genre:"シューティング",s:0,x:0},
+{id:1717,title:"アルファックスZ",hard:"アーケード",year:1986,maker:"ウッドプレイス",price:880,genre:"シューティング",s:0,x:0},
+{id:1695,title:"キングオブボクサー",hard:"アーケード",year:1985,maker:"ウッドプレイス",price:880,genre:"スポーツ",s:0,x:0},
+{id:1673,title:"空牙",hard:"アーケード",year:1989,maker:"パオン・ディーピー",price:880,genre:"シューティング",s:0,x:0},
+{id:1579,title:"チェルノブ",hard:"アーケード",year:1988,maker:"パオン・ディーピー",price:880,genre:"アクションシューティング",s:0,x:0},
+{id:1565,title:"カルノフ",hard:"アーケード",year:1987,maker:"パオン・ディーピー",price:880,genre:"アクションシューティング",s:0,x:0},
+{id:1422,title:"いっき",hard:"アーケード",year:1985,maker:"サンソフト",price:880,genre:"アクション",s:0,x:0},
+{id:967,title:"RENEGADE",hard:"アーケード",year:1986,maker:"アークシステムワークス（テクノスジャパン）",price:880,genre:"アクション",s:0,x:0},
+{id:864,title:"熱血硬派くにおくん",hard:"アーケード",year:1986,maker:"アークシステムワークス（テクノスジャパン）",price:880,genre:"アクション",s:0,x:0},
+{id:591,title:"ハイドライドWIN版１，２，３セット",hard:"Windows",year:1984,maker:"T&E SOFT",price:2200,genre:"アクションRPG",s:0,x:0},
+{id:638,title:"イース大全集 Ys complete works",hard:"その他",year:null,maker:"日本ファルコム",price:2970,genre:"アクションRPG",s:0,x:0}
+];
+
+const productUrl = id => `https://www.amusement-center.com/project/egg/game/?product_id=${id}`;
+const gameUrl = g => g.s === 1 ? g.u : productUrl(g.id);
+const yen = n => n === 0 ? "無料" : "￥" + n.toLocaleString("ja-JP");
+
+// ---- チェック・ジャンル編集の保存（ブラウザに記憶） ----
+// ローカルでファイルとして開いた場合は次回以降も保持されます。
+// 保存が使えない環境ではこのセッション内のみ保持されます。
+const STORE_KEY = "projectEggCatalog";
+const BASE_GENRES = Object.fromEntries(GAMES.map(g => [g.id, g.genre]));
+let checkedSet = new Set();   // ✔ 気になる
+let ownedSet = new Set();     // 購入済み
+function saveState(){
+  try{
+    const genres = {};
+    GAMES.forEach(g => { if (g.genre !== (BASE_GENRES[g.id] ?? "")) genres[g.id] = g.genre; });
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      checked:[...checkedSet], owned:[...ownedSet], genres
+    }));
+  }catch(e){ /* 保存不可の環境では何もしない */ }
+}
+function loadState(){
+  try{
+    const s = JSON.parse(localStorage.getItem(STORE_KEY));
+    if(!s) return;
+    checkedSet = new Set((s.checked || []).map(Number));
+    ownedSet = new Set((s.owned || []).map(Number));
+    Object.entries(s.genres || {}).forEach(([id, v])=>{
+      const g = GAMES.find(x => x.id === Number(id));
+      if (g) g.genre = v;
+    });
+  }catch(e){ /* 読み込み不可なら初期状態のまま */ }
+}
+loadState();
+
+// ---- 状態 ----
+let sortKey = "title";
+let sortAsc = true;
+
+const $ = s => document.querySelector(s);
+const rowsEl = $("#rows"), emptyEl = $("#empty"), countEl = $("#count");
+
+// ---- フィルタ選択肢の構築 ----
+function buildOptions(){
+  const fill = (el, values, label) => {
+    const cur = el.value;
+    el.innerHTML = `<option value="">${label}</option>` +
+      values.map(v => `<option value="${v}">${v}</option>`).join("");
+    if ([...el.options].some(o => o.value === cur)) el.value = cur;
+  };
+  const uniq = key => [...new Set(GAMES.map(g => g[key]).filter(v => v !== null && v !== ""))];
+  const baseHards = [...new Set(GAMES.map(g => g.hard.replace(" Switch", "")))];
+  fill($("#fHard"),  baseHards.sort(),  "すべて");
+  fill($("#fGenre"), uniq("genre").sort((a,b)=>a.localeCompare(b,"ja")), "すべて");
+  fill($("#fMaker"), uniq("maker").sort((a,b)=>a.localeCompare(b,"ja")), "すべて");
+  fill($("#fYear"),  uniq("year").sort((a,b)=>a-b), "すべて");
+}
+
+// ---- メーカー名の別表記（検索用エイリアス）----
+// 左：カタログ上の表記 → 右：検索でヒットさせたい別表記（スペース区切りで複数可）
+const MAKER_ALIAS = {
+  "KONAMI": "コナミ",
+};
+
+// ---- 絞り込み ----
+function filtered(){
+  const q = $("#q").value.trim().toLowerCase();
+  const h = $("#fHard").value, g = $("#fGenre").value,
+        m = $("#fMaker").value, y = $("#fYear").value, p = $("#fPrice").value;
+  const mk = $("#fMark").value;
+  const sv = $("#fSvc").value;
+  return GAMES.filter(x =>
+    (!sv || (sv === "egg" ? x.s === 0 : x.s === 1)) &&
+    (!mk ||
+      (mk === "fav"   && checkedSet.has(x.id)) ||
+      (mk === "owned" && ownedSet.has(x.id)) ||
+      (mk === "none"  && !checkedSet.has(x.id) && !ownedSet.has(x.id))
+    ) &&
+    (!q || (x.title + " " + x.maker + " " + (MAKER_ALIAS[x.maker] || "")).toLowerCase().includes(q)) &&
+    (!h || x.hard === h || x.hard === h + " Switch") &&
+    (!g || x.genre === g) &&
+    (!m || x.maker === m) &&
+    (!y || String(x.year) === y) &&
+    (!p || (p === "free" ? x.price === 0 : x.price > 0))
+  );
+}
+
+// ---- ソート ----
+function sorted(list){
+  const dir = sortAsc ? 1 : -1;
+  const val = g => sortKey === "checked" ? (checkedSet.has(g.id) ? 0 : 1)
+              : sortKey === "owned"   ? (ownedSet.has(g.id) ? 0 : 1)
+              : g[sortKey];
+  return [...list].sort((a,b)=>{
+    let va = val(a), vb = val(b);
+    if (va === null || va === "") return 1;
+    if (vb === null || vb === "") return -1;
+    if (typeof va === "string") return va.localeCompare(vb,"ja") * dir;
+    return (va - vb) * dir;
+  });
+}
+
+// ---- 描画 ----
+function render(){
+  const list = sorted(filtered());
+  countEl.textContent = `${list.length} / ${GAMES.length} FILES ｜ ✔ ${checkedSet.size} ｜ 済 ${ownedSet.size}`;
+  emptyEl.hidden = list.length > 0;
+
+  rowsEl.innerHTML = list.map(g => `
+    <tr class="${checkedSet.has(g.id) ? "checked " : ""}${ownedSet.has(g.id) ? "owned" : ""}">
+      <td class="check">
+        <input type="checkbox" data-check="${g.id}" ${checkedSet.has(g.id) ? "checked" : ""}
+          aria-label="${esc(g.title)} を気になるにする">
+      </td>
+      <td class="check">
+        <input type="checkbox" class="owned" data-owned="${g.id}" ${ownedSet.has(g.id) ? "checked" : ""}
+          aria-label="${esc(g.title)} を購入済みにする">
+      </td>
+      <td class="title">
+        <a href="${gameUrl(g)}" target="_blank" rel="noopener">${esc(g.title)}</a><span class="ext">${g.s === 1 ? "↗Switch" : "↗EGG"}</span>${g.x ? `<span class="alt">${g.s === 1 ? "EGG版あり" : "Switch版あり"}</span>` : ""}
+      </td>
+      <td><span class="tag ${g.s === 1 ? "sw" : "hard"}">${esc(g.hard)}</span></td>
+      <td class="genre">
+        <span contenteditable="true" spellcheck="false" data-id="${g.id}"
+          class="${g.genre ? "" : "unset"}">${g.genre ? esc(g.genre) : "未分類"}</span>
+      </td>
+      <td>${g.year ?? "—"}</td>
+      <td>${esc(g.maker)}</td>
+      <td class="price ${g.price === 0 ? "free" : "paid"}">${yen(g.price)}</td>
+    </tr>`).join("");
+
+  // チェック（気になる）
+  rowsEl.querySelectorAll("[data-check]").forEach(cb=>{
+    cb.addEventListener("change", ()=>{
+      const id = Number(cb.dataset.check);
+      cb.checked ? checkedSet.add(id) : checkedSet.delete(id);
+      saveState();
+      render();
+    });
+  });
+
+  // チェック（購入済み）
+  rowsEl.querySelectorAll("[data-owned]").forEach(cb=>{
+    cb.addEventListener("change", ()=>{
+      const id = Number(cb.dataset.owned);
+      cb.checked ? ownedSet.add(id) : ownedSet.delete(id);
+      saveState();
+      render();
+    });
+  });
+
+  // ジャンル編集
+  rowsEl.querySelectorAll("[contenteditable]").forEach(el=>{
+    el.addEventListener("blur", ()=>{
+      const id = Number(el.dataset.id);
+      const game = GAMES.find(x => x.id === id);
+      const v = el.textContent.trim();
+      game.genre = (v === "" || v === "未分類") ? "" : v;
+      saveState();
+      buildOptions();
+      render();
+    });
+    el.addEventListener("keydown", e=>{
+      if (e.key === "Enter"){ e.preventDefault(); el.blur(); }
+    });
+  });
+
+  // ソート方向表示
+  document.querySelectorAll("thead th").forEach(th=>{
+    th.querySelector(".dir").textContent =
+      th.dataset.key === sortKey ? (sortAsc ? "▲" : "▼") : "";
+  });
+}
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+// ---- イベント ----
+["q","fSvc","fHard","fGenre","fMaker","fYear","fPrice","fMark"].forEach(id=>{
+  $("#" + id).addEventListener("input", render);
+});
+document.querySelectorAll("thead th").forEach(th=>{
+  const act = ()=>{
+    const k = th.dataset.key;
+    if (sortKey === k) sortAsc = !sortAsc;
+    else { sortKey = k; sortAsc = true; }
+    render();
+  };
+  th.addEventListener("click", act);
+  th.addEventListener("keydown", e=>{
+    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); act(); }
+  });
+});
+$("#reset").addEventListener("click", ()=>{
+  $("#q").value = "";
+  ["fSvc","fHard","fGenre","fMaker","fYear","fPrice","fMark"].forEach(id => $("#" + id).value = "");
+  render();
+});
+
+// ---- 🎲 運命の1本：表示中のタイトルからランダムに選んで製品ページへ ----
+let randomTimer = null;
+$("#random").addEventListener("click", ()=>{
+  const pool = filtered();
+  const list = pool.length ? pool : GAMES;
+  const g = list[Math.floor(Math.random() * list.length)];
+  window.open(gameUrl(g), "_blank", "noopener");
+  countEl.textContent = `🎲 ▶ ${g.title}（${g.hard}）`;
+  clearTimeout(randomTimer);
+  randomTimer = setTimeout(render, 6000);
+});
+
+// ---- CSV書き出し（現在の絞り込み結果） ----
+// ※CSV保存ボタンを復帰する場合は、下の /* と */ を削除し、
+//   上部の <button class="csv" ...> のコメントも外してください
+/*
+$("#csv").addEventListener("click", ()=>{
+  const list = sorted(filtered());
+  const head = ["気になる","購入済み","タイトル","機種","ジャンル(参考)","発売年","メーカー","価格(税込)","製品ページURL"];
+  const lines = [head, ...list.map(g => [
+    checkedSet.has(g.id) ? "★" : "",
+    ownedSet.has(g.id) ? "済" : "",
+    g.title, g.hard, g.genre || "", g.year ?? "", g.maker,
+    g.price === 0 ? "無料" : g.price, g.id > 0 ? productUrl(g.id) : ""
+  ])].map(row => row.map(v => `"${String(v).replace(/"/g,'""')}"`).join(","));
+  const blob = new Blob(["\uFEFF" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "project_egg_list.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+*/
+
+buildOptions();
+render();
+document.getElementById("bootCount").textContent = GAMES.length;
+
+// ---- 見出し行の固定位置調整（絞り込みバーの高さに自動追従） ----
+const controlsEl = document.querySelector(".controls");
+const setControlsH = () => {
+  document.documentElement.style.setProperty("--controlsH", controlsEl.offsetHeight + "px");
+};
+setControlsH();
+window.addEventListener("resize", setControlsH);
+</script>
+</body>
+</html>
