@@ -133,6 +133,23 @@
     cursor:pointer;
   }
   button.random:hover{background:var(--amber);color:var(--bg)}
+  .controls .toggle{
+    background:none;
+    border:1px solid var(--line);
+    color:var(--ink-dim);
+    border-radius:4px;
+    padding:6px 10px;
+    font-family:"DotGothic16",monospace;
+    font-size:11px;
+    letter-spacing:.06em;
+    cursor:pointer;
+    align-self:center;
+  }
+  .controls .toggle:hover{border-color:var(--cyan);color:var(--cyan)}
+  .controls.collapsed .field,
+  .controls.collapsed #reset,
+  .controls.collapsed #random{display:none}
+  .controls.collapsed .count{margin-left:0}
 
   /* ===== テーブル ===== */
   .tablewrap{overflow:visible}
@@ -293,6 +310,7 @@
     <button class="csv" id="csv" type="button">CSV保存</button>
     -->
     <div class="count" id="count" aria-live="polite"></div>
+    <button class="toggle" id="toggleFilters" type="button" title="検索・絞り込み欄をたたんで一覧を広く表示します">▲ 検索をたたむ</button>
   </div>
 
   <div class="tablewrap">
@@ -1667,6 +1685,14 @@ const setControlsH = () => {
 };
 setControlsH();
 window.addEventListener("resize", setControlsH);
+
+// ---- 検索・絞り込み欄の開閉（条件は保持したまま） ----
+$("#toggleFilters").addEventListener("click", ()=>{
+  controlsEl.classList.toggle("collapsed");
+  $("#toggleFilters").textContent =
+    controlsEl.classList.contains("collapsed") ? "▼ 検索をひらく" : "▲ 検索をたたむ";
+  setControlsH();
+});
 </script>
 </body>
 </html>
